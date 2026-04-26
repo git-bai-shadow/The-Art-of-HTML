@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Art of HTML - 探索 HTML 的艺术与哲学，从语义到无障碍，从结构到美学">
+  <meta name="keywords" content="HTML, HTML5, 语义化, 无障碍, Web开发, 前端">
+  <meta name="author" content="The Web Canvas">
+  
+  <!-- Open Graph / 社交媒体元数据 -->
+  <meta property="og:title" content="The Art of HTML">
+  <meta property="og:description" content="探索 HTML 的艺术与哲学 —— 从语义到无障碍，从结构到美学">
+  <meta property="og:type" content="website">
+  
+  <title>The Art of HTML | 探索 HTML 的艺术与哲学</title>
+  
+  <!-- 可变字体通过 CSS @font-face 本地引入 -->
+  
+  <!-- 主样式表 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- SVG 噪点滤镜定义 -->
+  <svg width="0" height="0" style="position: absolute;">
+    <defs>
+      <filter id="noise">
+        <feTurbulence 
+          type="fractalNoise" 
+          baseFrequency="0.9" 
+          numOctaves="4" 
+          stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+  </svg>
+  
+  <!-- 渐变光斑背景 -->
+  <div class="gradient-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" class="gradient-bg__blur">
+      <defs>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
+          <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="gradient-bg__orbs">
+      <div class="gradient-orb gradient-orb--1"></div>
+      <div class="gradient-orb gradient-orb--2"></div>
+      <div class="gradient-orb gradient-orb--3"></div>
+      <div class="gradient-orb gradient-orb--4"></div>
+      <div class="gradient-orb gradient-orb--5"></div>
+      <div class="interactive"></div>
+    </div>
+  </div>
+
+  <!-- 全局噪点覆盖层 -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  
+  <!-- 液态光标 -->
+  <div class="liquid-cursor" aria-hidden="true"></div>
+  
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-text">HTML</span>
+          <span class="logo-bracket">/&gt;</span>
+        </a>
+        
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link nav-link--active">首页</a></li>
+          <li><a href="learning-path.html" class="nav-link">学习路径</a></li>
+          <li><a href="tags-gallery.html" class="nav-link">标签图鉴</a></li>
+          <li><a href="examples.html" class="nav-link">实战案例</a></li>
+          <li><a href="resources.html" class="nav-link">资源中心</a></li>
+        </ul>
+        
+        <button class="nav-toggle" aria-label="切换导航菜单" aria-expanded="false">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+
+        <!-- 主题切换面板 -->
+        <div class="theme-switcher">
+          <button class="theme-switcher__btn" aria-label="切换主题" aria-expanded="false" aria-haspopup="true" id="theme-btn">
+            <span class="theme-switcher__icon" aria-hidden="true">🌙</span>
+            <span class="theme-switcher__label">主题</span>
+          </button>
+          <div class="theme-switcher__panel" role="menu" id="theme-panel" aria-labelledby="theme-btn">
+            <button class="theme-option" role="menuitemradio" data-theme="light">
+              <span class="theme-option__icon" aria-hidden="true">☀️</span>
+              <span>浅色</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option is-active" role="menuitemradio" data-theme="dark" aria-checked="true">
+              <span class="theme-option__icon" aria-hidden="true">🌙</span>
+              <span>深色</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option" role="menuitemradio" data-theme="system">
+              <span class="theme-option__icon" aria-hidden="true">💻</span>
+              <span>跟随系统</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    
+    <!-- Hero 区域 -->
+    <section class="hero-section">
+      <div class="hero-card">
+        <h1 class="hero-title" data-text="The Art of HTML">
+          <span class="hero-title__text"></span>
+          <span class="hero-title__cursor" aria-hidden="true">|</span>
+        </h1>
+        <p class="hero-subtitle">探索 HTML 的艺术与哲学 —— 从零开始，构建你的 Web 世界</p>
+        
+        <div class="hero-cta">
+          <a href="learning-path.html" class="cta-button cta-button--primary">
+            开始学习之旅
+            <span class="cta-button__icon" aria-hidden="true">→</span>
+          </a>
+          <a href="tags-gallery.html" class="cta-button cta-button--secondary">
+            探索标签图鉴
+          </a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 特色介绍区 -->
+    <section class="features-section">
+      <div class="section-header">
+        <h2 class="section-title">为什么学习 HTML？</h2>
+        <p class="section-subtitle">HTML 是 Web 开发的基石，掌握它就是掌握互联网的语言</p>
+      </div>
+    
+      <!-- Bento 便当盒网格容器 -->
+      <div class="bento-container">
+      
+      <!-- 卡片 1: 简单易学 -->
+      <article class="bento-card">
+        <div class="card-icon" aria-hidden="true">🎯</div>
+        <h2 class="bento-card__title">简单易学</h2>
+        <p class="bento-card__description">无需编程基础，标签语法直观易懂</p>
+        <div class="bento-card__content">
+          <p>HTML 使用类似英语的标签名称，如 <code>&lt;header&gt;</code>、<code>&lt;footer&gt;</code>，即使是初学者也能快速上手。你只需要一个文本编辑器和浏览器就能开始创作。</p>
+        </div>
+      </article>
+
+      <!-- 卡片 2: 无处不在 -->
+      <article class="bento-card">
+        <div class="card-icon" aria-hidden="true">🌐</div>
+        <h2 class="bento-card__title">无处不在</h2>
+        <p class="bento-card__description">每个网页背后都是 HTML</p>
+        <div class="bento-card__content">
+          <p>从社交媒体到电商平台，从新闻网站到在线游戏，所有你看到的网页都建立在 HTML 之上。掌握 HTML，你就能理解整个互联网的运作方式。</p>
+        </div>
+      </article>
+
+      <!-- 卡片 3: 职业基础 -->
+      <article class="bento-card">
+        <div class="card-icon" aria-hidden="true">💼</div>
+        <h2 class="bento-card__title">职业基础</h2>
+        <p class="bento-card__description">前端开发的必备技能</p>
+        <div class="bento-card__content">
+          <p>HTML 是前端开发三剑客（HTML、CSS、JavaScript）之首。无论你想成为前端工程师、UI 设计师还是全栈开发者，HTML 都是你职业生涯的起点。</p>
+        </div>
+      </article>
+
+      <!-- 卡片 4: 创造力 -->
+      <article class="bento-card">
+        <div class="card-icon" aria-hidden="true">✨</div>
+        <h2 class="bento-card__title">释放创造力</h2>
+        <p class="bento-card__description">将想法变成现实</p>
+        <div class="bento-card__content">
+          <p>用 HTML 构建你的个人网站、作品集、博客或在线简历。你的创意不再受限于平台模板，而是完全由你掌控。</p>
+        </div>
+      </article>
+
+      <!-- 卡片 5: 语义化思维 -->
+      <article class="bento-card">
+        <div class="card-icon" aria-hidden="true">🧠</div>
+        <h2 class="bento-card__title">培养结构化思维</h2>
+        <p class="bento-card__description">学会用标签组织信息</p>
+        <div class="bento-card__content">
+          <p>HTML 教会你如何结构化地思考内容。通过选择合适的标签，你学会了如何清晰地表达信息层次，这种思维方式在任何领域都很有价值。</p>
+        </div>
+      </article>
+
+      <!-- 卡片 6: 无障碍意识 -->
+      <article class="bento-card">
+        <div class="card-icon" aria-hidden="true">♿</div>
+        <h2 class="bento-card__title">无障碍意识</h2>
+        <p class="bento-card__description">让网页对所有人友好</p>
+        <div class="bento-card__content">
+          <p>学习 HTML 的过程中，你会了解如何让网页对视障、听障等特殊群体友好。这不仅是技术，更是一种社会责任感。</p>
+        </div>
+      </article>
+
+    </div>
+    </section>
+    
+    <!-- 学习路径预览 -->
+    <section class="learning-preview">
+      <div class="section-header">
+        <h2 class="section-title">你的学习路径</h2>
+        <p class="section-subtitle">从零基础到精通，我们为你规划了清晰的学习路线</p>
+      </div>
+      
+      <div class="timeline-container">
+        <div class="timeline-item">
+          <div class="timeline-marker">1</div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">基础入门</h3>
+            <p class="timeline-desc">了解 HTML 的基本概念、标签结构和文档类型</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-marker">2</div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">常用标签</h3>
+            <p class="timeline-desc">掌握文本、链接、图片、列表等核心标签</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-marker">3</div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">语义化进阶</h3>
+            <p class="timeline-desc">学习 HTML5 语义化标签，构建结构清晰的网页</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-marker">4</div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">表单与交互</h3>
+            <p class="timeline-desc">创建用户输入表单，理解表单验证和提交</p>
+          </div>
+        </div>
+        
+        <div class="timeline-item">
+          <div class="timeline-marker">5</div>
+          <div class="timeline-content">
+            <h3 class="timeline-title">实战项目</h3>
+            <p class="timeline-desc">通过真实项目巩固所学，构建完整网页</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="preview-cta">
+        <a href="learning-path.html" class="cta-button cta-button--primary">
+          查看完整学习路径
+          <span class="cta-button__icon" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+    
+    <!-- 互动演示区 -->
+    <section class="demo-section">
+      <div class="section-header">
+        <h2 class="section-title">立即体验 HTML</h2>
+        <p class="section-subtitle">在这个实时编辑器中尝试你的第一段 HTML 代码</p>
+      </div>
+      
+      <!-- 代码沙盒卡片 -->
+      <article class="bento-card bento-card--sandbox bento-card--demo">
+        <div class="sandbox">
+          <div class="sandbox__editor">
+            <div class="sandbox__toolbar">
+              <span class="sandbox__label">HTML 编辑器</span>
+              <div class="sandbox__toolbar-actions">
+                <button class="sandbox__btn" id="sandbox-clear" aria-label="清空代码">清空</button>
+                <button class="sandbox__btn sandbox__btn--primary" id="sandbox-reset" aria-label="恢复示例">示例</button>
+              </div>
+            </div>
+            <div class="sandbox__editor-body">
+              <div class="sandbox__line-numbers" aria-hidden="true" id="line-numbers">1</div>
+              <textarea 
+                id="code-input" 
+                class="sandbox__textarea" 
+                placeholder="试试输入：<h1>Hello, HTML!</h1>"
+                spellcheck="false"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+              ></textarea>
+            </div>
+          </div>
+          
+          <div class="sandbox__preview-wrapper">
+            <div class="sandbox__toolbar">
+              <span class="sandbox__label">实时预览</span>
+              <span class="sandbox__status" id="sandbox-status" aria-live="polite"></span>
+            </div>
+            <div class="sandbox__preview" aria-live="polite"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 数据统计区 -->
+    <section class="stats-section">
+      <div class="section-header">
+        <h2 class="section-title">HTML 的世界有多大？</h2>
+        <p class="section-subtitle">一些关于 HTML 的有趣数字</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">1991</div>
+          <div class="stat-label">HTML 诞生年份</div>
+          <p class="stat-desc">由 Tim Berners-Lee 发明，开启了万维网时代</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">140+</div>
+          <div class="stat-label">HTML 标签总数</div>
+          <p class="stat-desc">从基础的 &lt;p&gt; 到强大的 &lt;canvas&gt;，每个标签都有其使命</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5.4亿</div>
+          <div class="stat-label">全球网站数量</div>
+          <p class="stat-desc">每一个网站背后都有 HTML 在默默支撑</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">HTML5</div>
+          <div class="stat-label">当前标准版本</div>
+          <p class="stat-desc">2014 年正式发布，带来了语义化、多媒体等革命性特性</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HTML 趣味知识 -->
+    <section class="trivia-section">
+      <div class="section-header">
+        <h2 class="section-title">你知道吗？</h2>
+        <p class="section-subtitle">关于 HTML 的那些有趣冷知识</p>
+      </div>
+      <div class="bento-container">
+        <article class="bento-card bento-card--trivia">
+          <div class="card-icon" aria-hidden="true">💡</div>
+          <h2 class="bento-card__title">HTML 不是编程语言</h2>
+          <p class="bento-card__description">它是标记语言</p>
+          <div class="bento-card__content">
+            <p>HTML（HyperText Markup Language）是一种标记语言，而非编程语言。它没有变量、循环或条件判断，只负责描述内容的结构和语义。</p>
+          </div>
+        </article>
+        <article class="bento-card bento-card--trivia">
+          <div class="card-icon" aria-hidden="true">🌍</div>
+          <h2 class="bento-card__title">第一个网页至今仍在线</h2>
+          <p class="bento-card__description">1991 年的历史见证</p>
+          <div class="bento-card__content">
+            <p>Tim Berners-Lee 在 1991 年创建的第一个网页至今仍可访问，地址是 info.cern.ch，它介绍了万维网项目本身。</p>
+          </div>
+        </article>
+        <article class="bento-card bento-card--trivia">
+          <div class="card-icon" aria-hidden="true">🔤</div>
+          <h2 class="bento-card__title">标签大小写不敏感</h2>
+          <p class="bento-card__description">但规范推荐小写</p>
+          <div class="bento-card__content">
+            <p><code>&lt;DIV&gt;</code>、<code>&lt;Div&gt;</code> 和 <code>&lt;div&gt;</code> 在浏览器中效果完全相同，但 HTML5 规范推荐统一使用小写，保持代码整洁。</p>
+          </div>
+        </article>
+        <article class="bento-card bento-card--trivia">
+          <div class="card-icon" aria-hidden="true">🤫</div>
+          <h2 class="bento-card__title">&lt;blink&gt; 已被废弃</h2>
+          <p class="bento-card__description">曾经最令人头疼的标签</p>
+          <div class="bento-card__content">
+            <p>早期 HTML 有一个 <code>&lt;blink&gt;</code> 标签，让文字不停闪烁。它因为极差的用户体验而臭名昭著，已在 HTML5 中被正式废弃。</p>
+          </div>
+        </article>
+        <article class="bento-card bento-card--trivia">
+          <div class="card-icon" aria-hidden="true">⚡</div>
+          <h2 class="bento-card__title">浏览器会自动修复错误</h2>
+          <p class="bento-card__description">容错性极强的解析机制</p>
+          <div class="bento-card__content">
+            <p>即使你写了不规范的 HTML，浏览器也会尽力解析并显示内容。但这不代表可以随意写错，规范的代码才能保证跨浏览器的一致性。</p>
+          </div>
+        </article>
+        <article class="bento-card bento-card--trivia">
+          <div class="card-icon" aria-hidden="true">🎯</div>
+          <h2 class="bento-card__title">&lt;!DOCTYPE html&gt; 不是标签</h2>
+          <p class="bento-card__description">它是文档类型声明</p>
+          <div class="bento-card__content">
+            <p><code>&lt;!DOCTYPE html&gt;</code> 告诉浏览器使用 HTML5 标准解析文档，它不是 HTML 标签，而是一条指令。没有它，浏览器可能进入"怪异模式"。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        <strong>The Art of HTML</strong> —— 用心编写每一个标签，创作每一件数字艺术品
+      </p>
+      <p class="footer-meta">
+        采用纯原生技术构建：HTML5 + CSS3 + Vanilla JavaScript
+      </p>
+      <p class="footer-tech">
+        ✨ 特性：玻璃拟态 · 滚动驱动动画 · 容器查询 · Web Audio API · :has() 选择器
+      </p>
+    </div>
+  </footer>
+
+  <!-- 主脚本 -->
+  <script src="script.js"></script>
+</body>
+</html>

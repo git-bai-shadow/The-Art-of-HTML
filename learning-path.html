@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML 学习路径 - 从零基础到精通的系统化学习指南">
+  <title>学习路径 | The Art of HTML</title>
+  
+  <!-- 可变字体通过 CSS @font-face 本地引入 -->
+  
+  <!-- 主样式表 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- SVG 噪点滤镜定义 -->
+  <svg width="0" height="0" style="position: absolute;">
+    <defs>
+      <filter id="noise">
+        <feTurbulence 
+          type="fractalNoise" 
+          baseFrequency="0.9" 
+          numOctaves="4" 
+          stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+  </svg>
+  
+  <!-- 渐变光斑背景 -->
+  <div class="gradient-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" class="gradient-bg__blur">
+      <defs>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
+          <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="gradient-bg__orbs">
+      <div class="gradient-orb gradient-orb--1"></div>
+      <div class="gradient-orb gradient-orb--2"></div>
+      <div class="gradient-orb gradient-orb--3"></div>
+      <div class="gradient-orb gradient-orb--4"></div>
+      <div class="gradient-orb gradient-orb--5"></div>
+      <div class="interactive"></div>
+    </div>
+  </div>
+
+  <!-- 全局噪点覆盖层 -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  
+  <!-- 液态光标 -->
+  <div class="liquid-cursor" aria-hidden="true"></div>
+  
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-text">HTML</span>
+          <span class="logo-bracket">/&gt;</span>
+        </a>
+        
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">首页</a></li>
+          <li><a href="learning-path.html" class="nav-link nav-link--active">学习路径</a></li>
+          <li><a href="tags-gallery.html" class="nav-link">标签图鉴</a></li>
+          <li><a href="examples.html" class="nav-link">实战案例</a></li>
+          <li><a href="resources.html" class="nav-link">资源中心</a></li>
+        </ul>
+        
+        <button class="nav-toggle" aria-label="切换导航菜单" aria-expanded="false">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+
+        <!-- 主题切换面板 -->
+        <div class="theme-switcher">
+          <button class="theme-switcher__btn" aria-label="切换主题" aria-expanded="false" aria-haspopup="true" id="theme-btn">
+            <span class="theme-switcher__icon" aria-hidden="true">🌙</span>
+            <span class="theme-switcher__label">主题</span>
+          </button>
+          <div class="theme-switcher__panel" role="menu" id="theme-panel" aria-labelledby="theme-btn">
+            <button class="theme-option" role="menuitemradio" data-theme="light">
+              <span class="theme-option__icon" aria-hidden="true">☀️</span>
+              <span>浅色</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option is-active" role="menuitemradio" data-theme="dark" aria-checked="true">
+              <span class="theme-option__icon" aria-hidden="true">🌙</span>
+              <span>深色</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option" role="menuitemradio" data-theme="system">
+              <span class="theme-option__icon" aria-hidden="true">💻</span>
+              <span>跟随系统</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    
+    <!-- 页面标题 -->
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <h1 class="page-title">HTML 学习路径</h1>
+        <p class="page-subtitle">系统化的学习指南，带你从零基础到精通 HTML</p>
+      </div>
+    </section>
+    
+    <!-- 学习阶段（DOM 与实战案例页 example-card 一致） -->
+    <section class="examples-section examples-section--learning">
+      
+      <!-- 阶段 1: 基础入门 -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--phase">阶段 1</span>
+            <span class="example-duration">⏱️ 预计 1-2 周</span>
+          </div>
+          <h2 class="example-title">基础入门</h2>
+          <p class="example-desc">了解 HTML 的基本概念，掌握文档结构和基础语法</p>
+        </div>
+        
+        <div class="example-content">
+          
+          <div class="topics-grid">
+            <div class="topic-item">
+              <h3 class="topic-title">什么是 HTML？</h3>
+              <ul class="topic-list">
+                <li>HTML 的历史与发展</li>
+                <li>HTML、CSS、JavaScript 的关系</li>
+                <li>浏览器如何解析 HTML</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">文档结构</h3>
+              <ul class="topic-list">
+                <li><code>&lt;!DOCTYPE html&gt;</code> 声明</li>
+                <li><code>&lt;html&gt;</code>、<code>&lt;head&gt;</code>、<code>&lt;body&gt;</code></li>
+                <li>字符编码与元数据</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">基础语法</h3>
+              <ul class="topic-list">
+                <li>标签的开始与结束</li>
+                <li>属性的写法</li>
+                <li>注释的使用</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="stage-practice">
+            <h3 class="practice-title">实践项目</h3>
+            <p>创建你的第一个 HTML 页面，包含标题、段落和基本结构</p>
+          </div>
+          <div class="stage-outcomes">
+            <h3 class="outcomes-title">✅ 预期成果</h3>
+            <ul class="outcomes-list">
+              <li>能独立创建一个合法的 HTML5 文档</li>
+              <li>理解 &lt;html&gt;、&lt;head&gt;、&lt;body&gt; 的作用</li>
+              <li>会用浏览器打开并查看自己的页面</li>
+            </ul>
+          </div>
+          <div class="stage-resources">
+            <h3 class="resources-title">📚 推荐资源</h3>
+            <ul class="resources-list">
+              <li><a href="https://developer.mozilla.org/zh-CN/docs/Learn/HTML/Introduction_to_HTML" target="_blank" rel="noopener">MDN：HTML 入门</a></li>
+              <li><a href="https://www.w3schools.com/html/html_intro.asp" target="_blank" rel="noopener">W3Schools：HTML 简介</a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      
+      <!-- 阶段 2: 常用标签 -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--phase">阶段 2</span>
+            <span class="example-duration">⏱️ 预计 2-3 周</span>
+          </div>
+          <h2 class="example-title">常用标签掌握</h2>
+          <p class="example-desc">学习最常用的 HTML 标签，能够构建基本的网页内容</p>
+        </div>
+        
+        <div class="example-content">
+          
+          <div class="topics-grid">
+            <div class="topic-item">
+              <h3 class="topic-title">文本标签</h3>
+              <ul class="topic-list">
+                <li><code>&lt;h1&gt;</code> - <code>&lt;h6&gt;</code> 标题</li>
+                <li><code>&lt;p&gt;</code> 段落</li>
+                <li><code>&lt;strong&gt;</code>、<code>&lt;em&gt;</code> 强调</li>
+                <li><code>&lt;br&gt;</code>、<code>&lt;hr&gt;</code> 换行与分隔</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">链接与图片</h3>
+              <ul class="topic-list">
+                <li><code>&lt;a&gt;</code> 超链接</li>
+                <li><code>&lt;img&gt;</code> 图片</li>
+                <li>相对路径与绝对路径</li>
+                <li>alt 属性的重要性</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">列表</h3>
+              <ul class="topic-list">
+                <li><code>&lt;ul&gt;</code> 无序列表</li>
+                <li><code>&lt;ol&gt;</code> 有序列表</li>
+                <li><code>&lt;li&gt;</code> 列表项</li>
+                <li><code>&lt;dl&gt;</code> 定义列表</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="stage-practice">
+            <h3 class="practice-title">实践项目</h3>
+            <p>制作一个个人介绍页面，包含头像、自我介绍、兴趣爱好列表和社交链接</p>
+          </div>
+          <div class="stage-outcomes">
+            <h3 class="outcomes-title">✅ 预期成果</h3>
+            <ul class="outcomes-list">
+              <li>能使用文本、链接、图片、列表构建完整页面</li>
+              <li>理解块级元素与行内元素的区别</li>
+              <li>掌握 href、src、alt 等常用属性</li>
+            </ul>
+          </div>
+          <div class="stage-resources">
+            <h3 class="resources-title">📚 推荐资源</h3>
+            <ul class="resources-list">
+              <li><a href="https://developer.mozilla.org/zh-CN/docs/Learn/HTML/Introduction_to_HTML/HTML_text_fundamentals" target="_blank" rel="noopener">MDN：HTML 文本基础</a></li>
+              <li><a href="https://developer.mozilla.org/zh-CN/docs/Learn/HTML/Introduction_to_HTML/Creating_hyperlinks" target="_blank" rel="noopener">MDN：创建超链接</a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      
+      <!-- 阶段 3: 语义化进阶 -->
+      <article class="example-card example-card--highlight">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--phase">阶段 3</span>
+            <span class="example-duration">⏱️ 预计 2-3 周</span>
+          </div>
+          <h2 class="example-title">语义化进阶</h2>
+          <p class="example-desc">掌握 HTML5 语义化标签，构建结构清晰、易于维护的网页</p>
+        </div>
+        
+        <div class="example-content">
+          
+          <div class="topics-grid">
+            <div class="topic-item">
+              <h3 class="topic-title">布局标签</h3>
+              <ul class="topic-list">
+                <li><code>&lt;header&gt;</code> 页眉</li>
+                <li><code>&lt;nav&gt;</code> 导航</li>
+                <li><code>&lt;main&gt;</code> 主内容</li>
+                <li><code>&lt;footer&gt;</code> 页脚</li>
+                <li><code>&lt;aside&gt;</code> 侧边栏</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">内容分组</h3>
+              <ul class="topic-list">
+                <li><code>&lt;section&gt;</code> 章节</li>
+                <li><code>&lt;article&gt;</code> 文章</li>
+                <li><code>&lt;div&gt;</code> 通用容器</li>
+                <li>何时使用哪个标签</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">其他语义标签</h3>
+              <ul class="topic-list">
+                <li><code>&lt;figure&gt;</code>、<code>&lt;figcaption&gt;</code></li>
+                <li><code>&lt;time&gt;</code> 时间</li>
+                <li><code>&lt;mark&gt;</code> 高亮</li>
+                <li><code>&lt;details&gt;</code>、<code>&lt;summary&gt;</code></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="stage-practice">
+            <h3 class="practice-title">实践项目</h3>
+            <p>重构之前的页面，使用语义化标签替换所有 div，构建一个博客文章页面</p>
+          </div>
+          <div class="stage-outcomes">
+            <h3 class="outcomes-title">✅ 预期成果</h3>
+            <ul class="outcomes-list">
+              <li>能正确使用 header、nav、main、footer 等语义标签</li>
+              <li>理解语义化对 SEO 和无障碍的价值</li>
+              <li>能区分 section、article、div 的使用场景</li>
+            </ul>
+          </div>
+          <div class="stage-resources">
+            <h3 class="resources-title">📚 推荐资源</h3>
+            <ul class="resources-list">
+              <li><a href="https://developer.mozilla.org/zh-CN/docs/Glossary/Semantics" target="_blank" rel="noopener">MDN：语义化</a></li>
+              <li><a href="https://web.dev/learn/html/semantic-html/" target="_blank" rel="noopener">web.dev：语义化 HTML</a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      
+      <!-- 阶段 4: 表单与交互 -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--phase">阶段 4</span>
+            <span class="example-duration">⏱️ 预计 2-3 周</span>
+          </div>
+          <h2 class="example-title">表单与交互</h2>
+          <p class="example-desc">学习表单元素，创建用户输入界面</p>
+        </div>
+        
+        <div class="example-content">
+          
+          <div class="topics-grid">
+            <div class="topic-item">
+              <h3 class="topic-title">表单基础</h3>
+              <ul class="topic-list">
+                <li><code>&lt;form&gt;</code> 表单容器</li>
+                <li><code>&lt;input&gt;</code> 输入框</li>
+                <li><code>&lt;label&gt;</code> 标签</li>
+                <li><code>&lt;button&gt;</code> 按钮</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">输入类型</h3>
+              <ul class="topic-list">
+                <li>text、email、password</li>
+                <li>number、tel、url</li>
+                <li>date、time、color</li>
+                <li>checkbox、radio</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">高级表单</h3>
+              <ul class="topic-list">
+                <li><code>&lt;select&gt;</code> 下拉选择</li>
+                <li><code>&lt;textarea&gt;</code> 多行文本</li>
+                <li><code>&lt;datalist&gt;</code> 数据列表</li>
+                <li>表单验证属性</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="stage-practice">
+            <h3 class="practice-title">实践项目</h3>
+            <p>创建一个完整的联系表单，包含姓名、邮箱、主题选择和留言内容</p>
+          </div>
+          <div class="stage-outcomes">
+            <h3 class="outcomes-title">✅ 预期成果</h3>
+            <ul class="outcomes-list">
+              <li>能构建包含各种 input 类型的完整表单</li>
+              <li>理解 label 与 input 的关联方式</li>
+              <li>掌握 required、placeholder 等验证属性</li>
+            </ul>
+          </div>
+          <div class="stage-resources">
+            <h3 class="resources-title">📚 推荐资源</h3>
+            <ul class="resources-list">
+              <li><a href="https://developer.mozilla.org/zh-CN/docs/Learn/Forms" target="_blank" rel="noopener">MDN：Web 表单</a></li>
+              <li><a href="https://web.dev/learn/forms/" target="_blank" rel="noopener">web.dev：表单学习</a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      
+      <!-- 阶段 5: 多媒体与嵌入 -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--phase">阶段 5</span>
+            <span class="example-duration">⏱️ 预计 1-2 周</span>
+          </div>
+          <h2 class="example-title">多媒体与嵌入</h2>
+          <p class="example-desc">掌握音视频、SVG、Canvas 等多媒体元素</p>
+        </div>
+        
+        <div class="example-content">
+          
+          <div class="topics-grid">
+            <div class="topic-item">
+              <h3 class="topic-title">音视频</h3>
+              <ul class="topic-list">
+                <li><code>&lt;video&gt;</code> 视频</li>
+                <li><code>&lt;audio&gt;</code> 音频</li>
+                <li><code>&lt;source&gt;</code> 多格式支持</li>
+                <li>controls、autoplay 等属性</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">图形</h3>
+              <ul class="topic-list">
+                <li><code>&lt;svg&gt;</code> 矢量图形</li>
+                <li><code>&lt;canvas&gt;</code> 画布</li>
+                <li><code>&lt;picture&gt;</code> 响应式图片</li>
+                <li>图片优化技巧</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">嵌入内容</h3>
+              <ul class="topic-list">
+                <li><code>&lt;iframe&gt;</code> 内嵌框架</li>
+                <li><code>&lt;embed&gt;</code>、<code>&lt;object&gt;</code></li>
+                <li>嵌入地图、视频</li>
+                <li>安全性考虑</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="stage-practice">
+            <h3 class="practice-title">实践项目</h3>
+            <p>创建一个作品展示页面，包含图片画廊、视频介绍和 SVG 图标</p>
+          </div>
+          <div class="stage-outcomes">
+            <h3 class="outcomes-title">✅ 预期成果</h3>
+            <ul class="outcomes-list">
+              <li>能嵌入视频、音频并配置控制属性</li>
+              <li>理解 picture 和 srcset 的响应式图片方案</li>
+              <li>能在页面中使用内联 SVG</li>
+            </ul>
+          </div>
+          <div class="stage-resources">
+            <h3 class="resources-title">📚 推荐资源</h3>
+            <ul class="resources-list">
+              <li><a href="https://developer.mozilla.org/zh-CN/docs/Learn/HTML/Multimedia_and_embedding" target="_blank" rel="noopener">MDN：多媒体与嵌入</a></li>
+              <li><a href="https://developer.mozilla.org/zh-CN/docs/Web/SVG/Tutorial" target="_blank" rel="noopener">MDN：SVG 教程</a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      
+      <!-- 阶段 6: 无障碍与最佳实践 -->
+      <article class="example-card example-card--highlight">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--phase">阶段 6</span>
+            <span class="example-duration">⏱️ 预计 2 周</span>
+          </div>
+          <h2 class="example-title">无障碍与最佳实践</h2>
+          <p class="example-desc">学习无障碍设计原则，编写高质量的 HTML 代码</p>
+        </div>
+        
+        <div class="example-content">
+          
+          <div class="topics-grid">
+            <div class="topic-item">
+              <h3 class="topic-title">ARIA 属性</h3>
+              <ul class="topic-list">
+                <li>aria-label、aria-labelledby</li>
+                <li>aria-describedby</li>
+                <li>role 属性</li>
+                <li>aria-hidden</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">键盘导航</h3>
+              <ul class="topic-list">
+                <li>tabindex 属性</li>
+                <li>焦点管理</li>
+                <li>跳过导航链接</li>
+                <li>键盘快捷键</li>
+              </ul>
+            </div>
+            
+            <div class="topic-item">
+              <h3 class="topic-title">最佳实践</h3>
+              <ul class="topic-list">
+                <li>语义化优先</li>
+                <li>代码格式规范</li>
+                <li>性能优化</li>
+                <li>SEO 友好</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="stage-practice">
+            <h3 class="practice-title">实践项目</h3>
+            <p>审查并优化之前的所有项目，确保无障碍性和代码质量</p>
+          </div>
+          <div class="stage-outcomes">
+            <h3 class="outcomes-title">✅ 预期成果</h3>
+            <ul class="outcomes-list">
+              <li>能使用 ARIA 属性增强无障碍性</li>
+              <li>通过 W3C Validator 验证代码规范</li>
+              <li>理解 Tab 键导航和焦点管理</li>
+            </ul>
+          </div>
+          <div class="stage-resources">
+            <h3 class="resources-title">📚 推荐资源</h3>
+            <ul class="resources-list">
+              <li><a href="https://developer.mozilla.org/zh-CN/docs/Learn/Accessibility" target="_blank" rel="noopener">MDN：无障碍</a></li>
+              <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">W3C HTML 验证器</a></li>
+              <li><a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">WebAIM 对比度检查</a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      
+    </section>
+    
+    <!-- 学习建议 -->
+    <section class="learning-tips">
+      <div class="section-header">
+        <h2 class="section-title">学习建议</h2>
+      </div>
+      
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">💡</div>
+          <h3 class="tip-title">边学边练</h3>
+          <p class="tip-desc">不要只看教程，每学一个标签就立即在编辑器中尝试。实践是最好的老师。</p>
+        </div>
+        
+        <div class="tip-card">
+          <div class="tip-icon">🔍</div>
+          <h3 class="tip-title">查看源代码</h3>
+          <p class="tip-desc">在浏览器中右键"查看页面源代码"，学习优秀网站的 HTML 结构。</p>
+        </div>
+        
+        <div class="tip-card">
+          <div class="tip-icon">📚</div>
+          <h3 class="tip-title">阅读文档</h3>
+          <p class="tip-desc">MDN Web Docs 是最权威的 HTML 参考文档，遇到问题先查文档。</p>
+        </div>
+        
+        <div class="tip-card">
+          <div class="tip-icon">🎯</div>
+          <h3 class="tip-title">做真实项目</h3>
+          <p class="tip-desc">为自己或朋友做一个真实的网站，在实战中成长最快。</p>
+        </div>
+        
+        <div class="tip-card">
+          <div class="tip-icon">🤝</div>
+          <h3 class="tip-title">加入社区</h3>
+          <p class="tip-desc">参与开发者社区，提问、分享、帮助他人，在交流中进步。</p>
+        </div>
+        
+        <div class="tip-card">
+          <div class="tip-icon">⏰</div>
+          <h3 class="tip-title">保持耐心</h3>
+          <p class="tip-desc">学习需要时间，不要急于求成。每天进步一点点，坚持就是胜利。</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- CTA 区域 -->
+    <section class="page-cta">
+      <div class="cta-content">
+        <h2 class="cta-title">准备好开始了吗？</h2>
+        <p class="cta-desc">探索标签图鉴，查看实战案例，或访问资源中心获取更多学习材料</p>
+        <div class="cta-buttons">
+          <a href="tags-gallery.html" class="cta-button cta-button--primary">
+            探索标签图鉴
+            <span class="cta-button__icon" aria-hidden="true">→</span>
+          </a>
+          <a href="examples.html" class="cta-button cta-button--secondary">
+            查看实战案例
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        <strong>The Art of HTML</strong> —— 用心编写每一个标签，创作每一件数字艺术品
+      </p>
+      <p class="footer-meta">
+        采用纯原生技术构建：HTML5 + CSS3 + Vanilla JavaScript
+      </p>
+      <p class="footer-tech">
+        ✨ 特性：玻璃拟态 · 滚动驱动动画 · 容器查询 · Web Audio API · :has() 选择器
+      </p>
+    </div>
+  </footer>
+
+  <!-- 主脚本 -->
+  <script src="script.js"></script>
+  <script src="learning-path.js"></script>
+</body>
+</html>

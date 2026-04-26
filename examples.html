@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML 实战案例 - 真实项目示例与代码演示">
+  <title>实战案例 | The Art of HTML</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- SVG 噪点滤镜定义 -->
+  <svg width="0" height="0" style="position: absolute;">
+    <defs>
+      <filter id="noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+  </svg>
+  
+  <!-- 渐变光斑背景 -->
+  <div class="gradient-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" class="gradient-bg__blur">
+      <defs>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
+          <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="gradient-bg__orbs">
+      <div class="gradient-orb gradient-orb--1"></div>
+      <div class="gradient-orb gradient-orb--2"></div>
+      <div class="gradient-orb gradient-orb--3"></div>
+      <div class="gradient-orb gradient-orb--4"></div>
+      <div class="gradient-orb gradient-orb--5"></div>
+      <div class="interactive"></div>
+    </div>
+  </div>
+
+  <!-- 全局噪点覆盖层 -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  
+  <!-- 液态光标 -->
+  <div class="liquid-cursor" aria-hidden="true"></div>
+  
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-text">HTML</span>
+          <span class="logo-bracket">/&gt;</span>
+        </a>
+        
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">首页</a></li>
+          <li><a href="learning-path.html" class="nav-link">学习路径</a></li>
+          <li><a href="tags-gallery.html" class="nav-link">标签图鉴</a></li>
+          <li><a href="examples.html" class="nav-link nav-link--active">实战案例</a></li>
+          <li><a href="resources.html" class="nav-link">资源中心</a></li>
+        </ul>
+        
+        <button class="nav-toggle" aria-label="切换导航菜单" aria-expanded="false">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+
+        <!-- 主题切换面板 -->
+        <div class="theme-switcher">
+          <button class="theme-switcher__btn" aria-label="切换主题" aria-expanded="false" aria-haspopup="true" id="theme-btn">
+            <span class="theme-switcher__icon" aria-hidden="true">🌙</span>
+            <span class="theme-switcher__label">主题</span>
+          </button>
+          <div class="theme-switcher__panel" role="menu" id="theme-panel" aria-labelledby="theme-btn">
+            <button class="theme-option" role="menuitemradio" data-theme="light">
+              <span class="theme-option__icon" aria-hidden="true">☀️</span>
+              <span>浅色</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option is-active" role="menuitemradio" data-theme="dark" aria-checked="true">
+              <span class="theme-option__icon" aria-hidden="true">🌙</span>
+              <span>深色</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option" role="menuitemradio" data-theme="system">
+              <span class="theme-option__icon" aria-hidden="true">💻</span>
+              <span>跟随系统</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    
+    <!-- 页面标题 -->
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <h1 class="page-title">实战案例</h1>
+        <p class="page-subtitle">通过真实项目学习 HTML，从简单到复杂，逐步提升</p>
+      </div>
+    </section>
+    
+    <!-- 案例列表 -->
+    <section class="examples-section">
+      
+      <!-- 案例 1: 个人名片 -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--beginner">初级</span>
+            <span class="example-duration">⏱️ 30 分钟</span>
+          </div>
+          <h2 class="example-title">个人名片页面</h2>
+          <p class="example-desc">创建一个简洁的个人介绍页面，包含头像、姓名、简介和社交链接</p>
+        </div>
+        
+        <div class="example-content">
+          <div class="example-preview">
+            <div class="preview-label">效果预览</div>
+            <div class="preview-frame">
+              <div class="demo-card-profile">
+                <div class="demo-avatar">👤</div>
+                <h3 class="demo-name">张三</h3>
+                <p class="demo-title">前端开发工程师</p>
+                <p class="demo-bio">热爱编程，专注于 Web 前端技术。喜欢用代码创造美好的用户体验。</p>
+                <div class="demo-social">
+                  <a href="#" class="demo-link">GitHub</a>
+                  <a href="#" class="demo-link">Twitter</a>
+                  <a href="#" class="demo-link">Email</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="example-code">
+            <div class="code-header">
+              <span class="code-label">HTML 代码</span>
+              <button class="code-copy" data-code="example1">复制代码</button>
+            </div>
+            <pre class="code-block" id="example1"><code>&lt;article class="profile-card"&gt;
+  &lt;img src="avatar.jpg" alt="张三的头像" class="avatar"&gt;
+  &lt;h1&gt;张三&lt;/h1&gt;
+  &lt;p class="title"&gt;前端开发工程师&lt;/p&gt;
+  &lt;p class="bio"&gt;
+    热爱编程，专注于 Web 前端技术。
+    喜欢用代码创造美好的用户体验。
+  &lt;/p&gt;
+  &lt;nav class="social-links"&gt;
+    &lt;a href="https://github.com/zhangsan"&gt;GitHub&lt;/a&gt;
+    &lt;a href="https://twitter.com/zhangsan"&gt;Twitter&lt;/a&gt;
+    &lt;a href="mailto:zhangsan@example.com"&gt;Email&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+        </div>
+        
+        <div class="example-tips">
+          <h3 class="tips-title">💡 学习要点</h3>
+          <ul class="tips-list">
+            <li>使用 <code>&lt;article&gt;</code> 作为语义化容器</li>
+            <li>为图片添加有意义的 <code>alt</code> 属性</li>
+            <li>使用 <code>&lt;nav&gt;</code> 包裹导航链接</li>
+            <li>合理使用标题层级（h1, h2, h3）</li>
+          </ul>
+        </div>
+      </article>
+      
+      <!-- 案例 2: 博客文章 -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--intermediate">中级</span>
+            <span class="example-duration">⏱️ 1 小时</span>
+          </div>
+          <h2 class="example-title">博客文章页面</h2>
+          <p class="example-desc">构建一个完整的博客文章页面，包含标题、作者信息、正文和评论区</p>
+        </div>
+        
+        <div class="example-content">
+          <div class="example-preview">
+            <div class="preview-label">效果预览</div>
+            <div class="preview-frame">
+              <article class="demo-blog-post">
+                <header class="demo-post-header">
+                  <h2 class="demo-post-title">HTML 语义化的重要性</h2>
+                  <div class="demo-post-meta">
+                    <span>作者：李四</span>
+                    <span>发布于：2024-01-15</span>
+                  </div>
+                </header>
+                <div class="demo-post-content">
+                  <p>语义化 HTML 是现代 Web 开发的基础。它不仅让代码更易读，还能提升 SEO 和无障碍性...</p>
+                </div>
+                <footer class="demo-post-footer">
+                  <span>标签：HTML, 前端, 最佳实践</span>
+                </footer>
+              </article>
+            </div>
+          </div>
+          
+          <div class="example-code">
+            <div class="code-header">
+              <span class="code-label">HTML 代码</span>
+              <button class="code-copy" data-code="example2">复制代码</button>
+            </div>
+            <pre class="code-block" id="example2"><code>&lt;article class="blog-post"&gt;
+  &lt;header&gt;
+    &lt;h1&gt;HTML 语义化的重要性&lt;/h1&gt;
+    &lt;div class="post-meta"&gt;
+      &lt;address class="author"&gt;
+        作者：&lt;a href="/author/lisi"&gt;李四&lt;/a&gt;
+      &lt;/address&gt;
+      &lt;time datetime="2024-01-15"&gt;发布于：2024年1月15日&lt;/time&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  
+  &lt;section class="post-content"&gt;
+    &lt;p&gt;语义化 HTML 是现代 Web 开发的基础...&lt;/p&gt;
+    &lt;h2&gt;什么是语义化？&lt;/h2&gt;
+    &lt;p&gt;语义化意味着使用正确的标签来描述内容...&lt;/p&gt;
+  &lt;/section&gt;
+  
+  &lt;footer&gt;
+    &lt;p&gt;标签：
+      &lt;a href="/tag/html"&gt;HTML&lt;/a&gt;,
+      &lt;a href="/tag/frontend"&gt;前端&lt;/a&gt;
+    &lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+        </div>
+        
+        <div class="example-tips">
+          <h3 class="tips-title">💡 学习要点</h3>
+          <ul class="tips-list">
+            <li>使用 <code>&lt;article&gt;</code> 包裹独立内容</li>
+            <li>使用 <code>&lt;header&gt;</code> 和 <code>&lt;footer&gt;</code> 组织结构</li>
+            <li>使用 <code>&lt;time&gt;</code> 标记时间，添加 <code>datetime</code> 属性</li>
+            <li>使用 <code>&lt;address&gt;</code> 标记作者信息</li>
+          </ul>
+        </div>
+      </article>
+      
+      <!-- 案例 3: 联系表单 -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--intermediate">中级</span>
+            <span class="example-duration">⏱️ 1.5 小时</span>
+          </div>
+          <h2 class="example-title">联系表单</h2>
+          <p class="example-desc">创建一个功能完整的联系表单，包含各种输入类型和验证</p>
+        </div>
+        
+        <div class="example-content">
+          <div class="example-preview">
+            <div class="preview-label">效果预览</div>
+            <div class="preview-frame">
+              <form class="demo-contact-form">
+                <div class="demo-form-group">
+                  <label>姓名</label>
+                  <input type="text" placeholder="请输入您的姓名">
+                </div>
+                <div class="demo-form-group">
+                  <label>邮箱</label>
+                  <input type="email" placeholder="your@email.com">
+                </div>
+                <div class="demo-form-group">
+                  <label>主题</label>
+                  <select>
+                    <option>咨询</option>
+                    <option>反馈</option>
+                    <option>合作</option>
+                  </select>
+                </div>
+                <div class="demo-form-group">
+                  <label>留言</label>
+                  <textarea placeholder="请输入您的留言..." rows="4"></textarea>
+                </div>
+                <button type="submit" class="demo-submit">发送消息</button>
+              </form>
+            </div>
+          </div>
+          
+          <div class="example-code">
+            <div class="code-header">
+              <span class="code-label">HTML 代码</span>
+              <button class="code-copy" data-code="example3">复制代码</button>
+            </div>
+            <pre class="code-block" id="example3"><code>&lt;form class="contact-form" action="/submit" method="post"&gt;
+  &lt;div class="form-group"&gt;
+    &lt;label for="name"&gt;姓名 &lt;span aria-label="必填"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input 
+      type="text" 
+      id="name" 
+      name="name" 
+      required
+      placeholder="请输入您的姓名"
+    &gt;
+  &lt;/div&gt;
+  
+  &lt;div class="form-group"&gt;
+    &lt;label for="email"&gt;邮箱 &lt;span aria-label="必填"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;input 
+      type="email" 
+      id="email" 
+      name="email" 
+      required
+      placeholder="your@email.com"
+    &gt;
+  &lt;/div&gt;
+  
+  &lt;div class="form-group"&gt;
+    &lt;label for="subject"&gt;主题&lt;/label&gt;
+    &lt;select id="subject" name="subject"&gt;
+      &lt;option value="inquiry"&gt;咨询&lt;/option&gt;
+      &lt;option value="feedback"&gt;反馈&lt;/option&gt;
+      &lt;option value="cooperation"&gt;合作&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="form-group"&gt;
+    &lt;label for="message"&gt;留言 &lt;span aria-label="必填"&gt;*&lt;/span&gt;&lt;/label&gt;
+    &lt;textarea 
+      id="message" 
+      name="message" 
+      rows="5" 
+      required
+      placeholder="请输入您的留言..."
+    &gt;&lt;/textarea&gt;
+  &lt;/div&gt;
+  
+  &lt;button type="submit"&gt;发送消息&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          </div>
+        </div>
+        
+        <div class="example-tips">
+          <h3 class="tips-title">💡 学习要点</h3>
+          <ul class="tips-list">
+            <li>每个输入框都要有对应的 <code>&lt;label&gt;</code></li>
+            <li>使用正确的 <code>input type</code>（email, tel, url 等）</li>
+            <li>添加 <code>required</code> 属性进行基础验证</li>
+            <li>使用 <code>placeholder</code> 提供输入提示</li>
+            <li>为必填项添加视觉标识和 <code>aria-label</code></li>
+          </ul>
+        </div>
+      </article>
+      
+      <!-- 案例 4: 产品展示卡片 -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--advanced">高级</span>
+            <span class="example-duration">⏱️ 2 小时</span>
+          </div>
+          <h2 class="example-title">产品展示卡片</h2>
+          <p class="example-desc">构建一个电商产品卡片，包含图片、价格、评分和购买按钮</p>
+        </div>
+        
+        <div class="example-content">
+          <div class="example-preview">
+            <div class="preview-label">效果预览</div>
+            <div class="preview-frame">
+              <article class="demo-product-card">
+                <div class="demo-product-image">📱</div>
+                <div class="demo-product-info">
+                  <h3 class="demo-product-name">智能手机 Pro Max</h3>
+                  <div class="demo-product-rating">⭐⭐⭐⭐⭐ (128)</div>
+                  <p class="demo-product-desc">6.7英寸超视网膜显示屏，A17 Pro 芯片，48MP 主摄像头</p>
+                  <div class="demo-product-price">
+                    <span class="demo-price-current">¥8,999</span>
+                    <span class="demo-price-original">¥9,999</span>
+                  </div>
+                  <button class="demo-product-btn">加入购物车</button>
+                </div>
+              </article>
+            </div>
+          </div>
+          
+          <div class="example-code">
+            <div class="code-header">
+              <span class="code-label">HTML 代码</span>
+              <button class="code-copy" data-code="example4">复制代码</button>
+            </div>
+            <pre class="code-block" id="example4"><code>&lt;article class="product-card" itemscope itemtype="https://schema.org/Product"&gt;
+  &lt;figure class="product-image"&gt;
+    &lt;img 
+      src="phone.jpg" 
+      alt="智能手机 Pro Max 产品图" 
+      itemprop="image"
+      loading="lazy"
+    &gt;
+  &lt;/figure&gt;
+  
+  &lt;div class="product-info"&gt;
+    &lt;h3 itemprop="name"&gt;智能手机 Pro Max&lt;/h3&gt;
+    
+    &lt;div class="product-rating" itemprop="aggregateRating" 
+         itemscope itemtype="https://schema.org/AggregateRating"&gt;
+      &lt;span aria-label="评分 4.8 分，满分 5 分"&gt;
+        ⭐⭐⭐⭐⭐
+      &lt;/span&gt;
+      &lt;meta itemprop="ratingValue" content="4.8"&gt;
+      &lt;span&gt;(&lt;span itemprop="reviewCount"&gt;128&lt;/span&gt;)&lt;/span&gt;
+    &lt;/div&gt;
+    
+    &lt;p itemprop="description"&gt;
+      6.7英寸超视网膜显示屏，A17 Pro 芯片，48MP 主摄像头
+    &lt;/p&gt;
+    
+    &lt;div class="product-price" itemprop="offers" 
+         itemscope itemtype="https://schema.org/Offer"&gt;
+      &lt;data itemprop="price" value="8999"&gt;¥8,999&lt;/data&gt;
+      &lt;meta itemprop="priceCurrency" content="CNY"&gt;
+      &lt;s&gt;¥9,999&lt;/s&gt;
+    &lt;/div&gt;
+    
+    &lt;button type="button" aria-label="将智能手机 Pro Max 加入购物车"&gt;
+      加入购物车
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+        </div>
+        
+        <div class="example-tips">
+          <h3 class="tips-title">💡 学习要点</h3>
+          <ul class="tips-list">
+            <li>使用 Schema.org 微数据标记产品信息</li>
+            <li>使用 <code>&lt;figure&gt;</code> 包裹产品图片</li>
+            <li>使用 <code>&lt;data&gt;</code> 标记机器可读的价格</li>
+            <li>为图片添加 <code>loading="lazy"</code> 延迟加载</li>
+            <li>为按钮添加描述性的 <code>aria-label</code></li>
+          </ul>
+        </div>
+      </article>
+      
+      <!-- 案例 5: 响应式导航栏 -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--advanced">高级</span>
+            <span class="example-duration">⏱️ 2.5 小时</span>
+          </div>
+          <h2 class="example-title">响应式导航栏</h2>
+          <p class="example-desc">创建一个适配桌面和移动端的导航栏，包含下拉菜单和汉堡菜单</p>
+        </div>
+        
+        <div class="example-content">
+          <div class="example-preview">
+            <div class="preview-label">效果预览</div>
+            <div class="preview-frame">
+              <nav class="demo-navbar">
+                <div class="demo-nav-brand">MyBrand</div>
+                <ul class="demo-nav-menu">
+                  <li><a href="#">首页</a></li>
+                  <li><a href="#">关于</a></li>
+                  <li><a href="#">服务</a></li>
+                  <li><a href="#">联系</a></li>
+                </ul>
+                <button class="demo-nav-toggle">☰</button>
+              </nav>
+            </div>
+          </div>
+          
+          <div class="example-code">
+            <div class="code-header">
+              <span class="code-label">HTML 代码</span>
+              <button class="code-copy" data-code="example5">复制代码</button>
+            </div>
+            <pre class="code-block" id="example5"><code>&lt;header class="site-header"&gt;
+  &lt;nav class="navbar" aria-label="主导航"&gt;
+    &lt;a href="/" class="brand"&gt;
+      &lt;img src="logo.svg" alt="MyBrand Logo"&gt;
+      MyBrand
+    &lt;/a&gt;
+    
+    &lt;button 
+      class="nav-toggle" 
+      aria-label="切换导航菜单"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+    &gt;
+      &lt;span class="hamburger"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    
+    &lt;ul class="nav-menu" id="nav-menu"&gt;
+      &lt;li&gt;&lt;a href="/" aria-current="page"&gt;首页&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/about"&gt;关于&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;
+        &lt;button aria-expanded="false" aria-controls="services-submenu"&gt;
+          服务
+        &lt;/button&gt;
+        &lt;ul class="submenu" id="services-submenu"&gt;
+          &lt;li&gt;&lt;a href="/web-design"&gt;网页设计&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="/development"&gt;开发服务&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li&gt;&lt;a href="/contact"&gt;联系&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+          </div>
+        </div>
+        
+        <div class="example-tips">
+          <h3 class="tips-title">💡 学习要点</h3>
+          <ul class="tips-list">
+            <li>使用 <code>&lt;nav&gt;</code> 和 <code>aria-label</code> 标识导航</li>
+            <li>使用 <code>aria-expanded</code> 表示菜单展开状态</li>
+            <li>使用 <code>aria-current="page"</code> 标识当前页面</li>
+            <li>使用 <code>aria-controls</code> 关联按钮和菜单</li>
+            <li>确保键盘可访问性（Tab 键导航）</li>
+          </ul>
+        </div>
+      </article>
+      
+    </section>
+    
+    <!-- 案例 6: 语义化文章页面 -->
+    <section class="examples-section">
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--intermediate">中级</span>
+            <span class="example-duration">⏱️ 1 小时</span>
+          </div>
+          <h2 class="example-title">语义化数据表格</h2>
+          <p class="example-desc">使用完整的表格语义标签展示结构化数据，兼顾无障碍性</p>
+        </div>
+        <div class="example-content">
+          <div class="example-preview">
+            <div class="preview-label">效果预览</div>
+            <div class="preview-frame">
+              <table class="demo-table">
+                <caption class="demo-table-caption">前端技术对比</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">技术</th>
+                    <th scope="col">类型</th>
+                    <th scope="col">用途</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>HTML</td>
+                    <td>标记语言</td>
+                    <td>结构与内容</td>
+                  </tr>
+                  <tr>
+                    <td>CSS</td>
+                    <td>样式语言</td>
+                    <td>视觉呈现</td>
+                  </tr>
+                  <tr>
+                    <td>JavaScript</td>
+                    <td>编程语言</td>
+                    <td>交互行为</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="example-code">
+            <div class="code-header">
+              <span class="code-label">HTML 代码</span>
+              <button class="code-copy" data-code="example6">复制代码</button>
+            </div>
+            <pre class="code-block" id="example6"><code>&lt;table&gt;
+  &lt;caption&gt;前端技术对比&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;技术&lt;/th&gt;
+      &lt;th scope="col"&gt;类型&lt;/th&gt;
+      &lt;th scope="col"&gt;用途&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;HTML&lt;/td&gt;
+      &lt;td&gt;标记语言&lt;/td&gt;
+      &lt;td&gt;结构与内容&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;CSS&lt;/td&gt;
+      &lt;td&gt;样式语言&lt;/td&gt;
+      &lt;td&gt;视觉呈现&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td colspan="3"&gt;三者协同工作，构建完整的网页体验&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+          </div>
+        </div>
+        <div class="example-tips">
+          <h3 class="tips-title">💡 学习要点</h3>
+          <ul class="tips-list">
+            <li>使用 <code>&lt;caption&gt;</code> 为表格提供标题</li>
+            <li>用 <code>scope="col/row"</code> 关联标题与数据</li>
+            <li>用 <code>colspan/rowspan</code> 合并单元格</li>
+            <li>用 <code>&lt;tfoot&gt;</code> 标记表格汇总行</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 案例 7: details/summary 折叠面板 -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--beginner">初级</span>
+            <span class="example-duration">⏱️ 20 分钟</span>
+          </div>
+          <h2 class="example-title">原生折叠面板（无需 JS）</h2>
+          <p class="example-desc">使用 &lt;details&gt; 和 &lt;summary&gt; 实现纯 HTML 的手风琴效果</p>
+        </div>
+        <div class="example-content">
+          <div class="example-preview">
+            <div class="preview-label">效果预览</div>
+            <div class="preview-frame">
+              <details class="demo-details">
+                <summary class="demo-summary">什么是语义化 HTML？</summary>
+                <p style="padding: 12px; color: #ededed; line-height: 1.6;">语义化 HTML 是指使用具有明确含义的标签来描述内容，而不是仅仅为了视觉效果。例如用 &lt;nav&gt; 表示导航，而不是 &lt;div class="nav"&gt;。</p>
+              </details>
+              <details class="demo-details">
+                <summary class="demo-summary">为什么要学习 HTML？</summary>
+                <p style="padding: 12px; color: #ededed; line-height: 1.6;">HTML 是所有网页的基础，是前端开发的起点。掌握 HTML 能让你理解网页的本质结构，为学习 CSS 和 JavaScript 打下坚实基础。</p>
+              </details>
+              <details class="demo-details">
+                <summary class="demo-summary">HTML5 有哪些新特性？</summary>
+                <p style="padding: 12px; color: #ededed; line-height: 1.6;">HTML5 引入了语义化标签（header、footer、article）、多媒体支持（video、audio）、Canvas 绘图、本地存储等众多新特性。</p>
+              </details>
+            </div>
+          </div>
+          <div class="example-code">
+            <div class="code-header">
+              <span class="code-label">HTML 代码</span>
+              <button class="code-copy" data-code="example7">复制代码</button>
+            </div>
+            <pre class="code-block" id="example7"><code>&lt;details&gt;
+  &lt;summary&gt;什么是语义化 HTML？&lt;/summary&gt;
+  &lt;p&gt;
+    语义化 HTML 是指使用具有明确含义的标签
+    来描述内容，而不是仅仅为了视觉效果...
+  &lt;/p&gt;
+&lt;/details&gt;
+
+&lt;details&gt;
+  &lt;summary&gt;为什么要学习 HTML？&lt;/summary&gt;
+  &lt;p&gt;HTML 是所有网页的基础...&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+          </div>
+        </div>
+        <div class="example-tips">
+          <h3 class="tips-title">💡 学习要点</h3>
+          <ul class="tips-list">
+            <li><code>&lt;details&gt;</code> 默认折叠，添加 <code>open</code> 属性可默认展开</li>
+            <li><code>&lt;summary&gt;</code> 是可点击的标题，必须是 details 的第一个子元素</li>
+            <li>纯 HTML 实现，无需任何 JavaScript</li>
+            <li>天然支持键盘导航和屏幕阅读器</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 案例 8: 语义化文章目录 -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--intermediate">中级</span>
+            <span class="example-duration">⏱️ 45 分钟</span>
+          </div>
+          <h2 class="example-title">语义化文章 + 目录导航</h2>
+          <p class="example-desc">用 article、nav、section 与 heading 层级构建一篇结构清晰、可导航的技术文章</p>
+        </div>
+        <div class="example-content">
+          <div class="example-preview">
+            <div class="preview-label">效果预览</div>
+            <div class="preview-frame">
+              <article class="demo-blog-post">
+                <header class="demo-post-header">
+                  <h2 class="demo-post-title">HTML 语义化速查指南</h2>
+                  <div class="demo-post-meta">
+                    <span>阅读时间：5 分钟</span>
+                    <span>更新于：2026-04-09</span>
+                  </div>
+                </header>
+                <nav style="padding: 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; margin-bottom: 12px;">
+                  <strong style="color:#ededed;">目录</strong>
+                  <ol style="margin:8px 0 0 16px; color:#8a8f98; line-height:1.7;">
+                    <li>为什么要语义化</li>
+                    <li>常用结构标签</li>
+                    <li>无障碍与 SEO 收益</li>
+                  </ol>
+                </nav>
+                <section class="demo-post-content">
+                  <p>语义化标签不是“写着好看”，它会直接影响可访问性、搜索抓取和团队协作效率。</p>
+                </section>
+                <footer class="demo-post-footer">
+                  <span>标签：语义化 / 可访问性 / SEO</span>
+                </footer>
+              </article>
+            </div>
+          </div>
+          <div class="example-code">
+            <div class="code-header">
+              <span class="code-label">HTML 代码</span>
+              <button class="code-copy" data-code="example8">复制代码</button>
+            </div>
+            <pre class="code-block" id="example8"><code>&lt;article&gt;
+  &lt;header&gt;
+    &lt;h1&gt;HTML 语义化速查指南&lt;/h1&gt;
+    &lt;p&gt;阅读时间：5 分钟&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;nav aria-label="文章目录"&gt;
+    &lt;ol&gt;
+      &lt;li&gt;&lt;a href="#why"&gt;为什么要语义化&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#tags"&gt;常用结构标签&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#benefits"&gt;无障碍与 SEO 收益&lt;/a&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/nav&gt;
+
+  &lt;section id="why"&gt;
+    &lt;h2&gt;为什么要语义化&lt;/h2&gt;
+    &lt;p&gt;...&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+        </div>
+        <div class="example-tips">
+          <h3 class="tips-title">💡 学习要点</h3>
+          <ul class="tips-list">
+            <li>使用 <code>&lt;nav aria-label&gt;</code> 明确目录导航语义</li>
+            <li>保持 <code>h1 → h2 → h3</code> 层级连续，避免跳级</li>
+            <li>每个 section 关注一个主题，方便阅读和维护</li>
+            <li>语义化结构通常会带来更好的 SEO 与无障碍表现</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 案例 9: 图片画廊（figure/figcaption） -->
+      <article class="example-card">
+        <div class="example-header">
+          <div class="example-meta">
+            <span class="example-level example-level--advanced">高级</span>
+            <span class="example-duration">⏱️ 1.5 小时</span>
+          </div>
+          <h2 class="example-title">语义化图片画廊</h2>
+          <p class="example-desc">使用 figure、figcaption 与 picture 组合，实现可读性更好的响应式画廊结构</p>
+        </div>
+        <div class="example-content">
+          <div class="example-preview">
+            <div class="preview-label">效果预览</div>
+            <div class="preview-frame">
+              <section style="display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                <figure style="margin:0; padding:10px; border:1px solid rgba(255,255,255,0.08); border-radius:10px; background:rgba(255,255,255,0.03);">
+                  <div style="height:100px; border-radius:8px; background:linear-gradient(135deg,#00ff9d33,#60a5fa33);"></div>
+                  <figcaption style="margin-top:8px; color:#8a8f98; font-size:0.875rem;">城市夜景</figcaption>
+                </figure>
+                <figure style="margin:0; padding:10px; border:1px solid rgba(255,255,255,0.08); border-radius:10px; background:rgba(255,255,255,0.03);">
+                  <div style="height:100px; border-radius:8px; background:linear-gradient(135deg,#fb923c33,#f472b633);"></div>
+                  <figcaption style="margin-top:8px; color:#8a8f98; font-size:0.875rem;">山川日出</figcaption>
+                </figure>
+                <figure style="margin:0; padding:10px; border:1px solid rgba(255,255,255,0.08); border-radius:10px; background:rgba(255,255,255,0.03);">
+                  <div style="height:100px; border-radius:8px; background:linear-gradient(135deg,#4ade8033,#22d3ee33);"></div>
+                  <figcaption style="margin-top:8px; color:#8a8f98; font-size:0.875rem;">森林步道</figcaption>
+                </figure>
+              </section>
+            </div>
+          </div>
+          <div class="example-code">
+            <div class="code-header">
+              <span class="code-label">HTML 代码</span>
+              <button class="code-copy" data-code="example9">复制代码</button>
+            </div>
+            <pre class="code-block" id="example9"><code>&lt;section class="gallery"&gt;
+  &lt;figure&gt;
+    &lt;picture&gt;
+      &lt;source srcset="city.avif" type="image/avif"&gt;
+      &lt;source srcset="city.webp" type="image/webp"&gt;
+      &lt;img src="city.jpg" alt="城市夜景" loading="lazy"&gt;
+    &lt;/picture&gt;
+    &lt;figcaption&gt;城市夜景&lt;/figcaption&gt;
+  &lt;/figure&gt;
+
+  &lt;figure&gt;
+    &lt;img src="mountain.jpg" alt="山川日出" loading="lazy"&gt;
+    &lt;figcaption&gt;山川日出&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/section&gt;</code></pre>
+          </div>
+        </div>
+        <div class="example-tips">
+          <h3 class="tips-title">💡 学习要点</h3>
+          <ul class="tips-list">
+            <li><code>&lt;figure&gt;</code> 与 <code>&lt;figcaption&gt;</code> 能让图文关系更清晰</li>
+            <li>优先为图片写有意义的 <code>alt</code>，不是文件名</li>
+            <li>用 <code>&lt;picture&gt;</code> + <code>&lt;source&gt;</code> 提供多格式资源</li>
+            <li>配合 <code>loading="lazy"</code> 可减少首屏加载压力</li>
+          </ul>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- 挑战项目 -->
+    <section class="challenge-section">
+      <div class="section-header">
+        <h2 class="section-title">挑战项目</h2>
+        <p class="section-subtitle">准备好挑战自己了吗？尝试这些综合性项目</p>
+      </div>
+      
+      <div class="challenge-grid">
+        <article class="challenge-card">
+          <div class="challenge-icon">🎯</div>
+          <h3 class="challenge-title">个人作品集网站</h3>
+          <p class="challenge-desc">创建一个完整的个人作品集，包含首页、关于页、项目展示和联系表单</p>
+          <div class="challenge-tags">
+            <span class="challenge-tag">多页面</span>
+            <span class="challenge-tag">响应式</span>
+            <span class="challenge-tag">表单</span>
+          </div>
+        </article>
+        
+        <article class="challenge-card">
+          <div class="challenge-icon">📰</div>
+          <h3 class="challenge-title">新闻博客平台</h3>
+          <p class="challenge-desc">构建一个新闻博客网站，包含文章列表、详情页、分类和搜索功能</p>
+          <div class="challenge-tags">
+            <span class="challenge-tag">语义化</span>
+            <span class="challenge-tag">SEO</span>
+            <span class="challenge-tag">结构化数据</span>
+          </div>
+        </article>
+        
+        <article class="challenge-card">
+          <div class="challenge-icon">🛒</div>
+          <h3 class="challenge-title">电商产品页面</h3>
+          <p class="challenge-desc">设计一个电商产品详情页，包含图片轮播、规格选择和购买流程</p>
+          <div class="challenge-tags">
+            <span class="challenge-tag">表单</span>
+            <span class="challenge-tag">多媒体</span>
+            <span class="challenge-tag">无障碍</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        <strong>The Art of HTML</strong> —— 用心编写每一个标签，创作每一件数字艺术品
+      </p>
+      <p class="footer-meta">
+        采用纯原生技术构建：HTML5 + CSS3 + Vanilla JavaScript
+      </p>
+      <p class="footer-tech">
+        ✨ 特性：玻璃拟态 · 滚动驱动动画 · 容器查询 · Web Audio API · :has() 选择器
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="examples.js"></script>
+</body>
+</html>

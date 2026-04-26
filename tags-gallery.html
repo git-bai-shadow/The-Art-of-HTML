@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML 标签图鉴 - 交互式标签展示与学习">
+  <title>标签图鉴 | The Art of HTML</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- SVG 噪点滤镜定义 -->
+  <svg width="0" height="0" style="position: absolute;">
+    <defs>
+      <filter id="noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+  </svg>
+  
+  <!-- 渐变光斑背景 -->
+  <div class="gradient-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" class="gradient-bg__blur">
+      <defs>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
+          <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="gradient-bg__orbs">
+      <div class="gradient-orb gradient-orb--1"></div>
+      <div class="gradient-orb gradient-orb--2"></div>
+      <div class="gradient-orb gradient-orb--3"></div>
+      <div class="gradient-orb gradient-orb--4"></div>
+      <div class="gradient-orb gradient-orb--5"></div>
+      <div class="interactive"></div>
+    </div>
+  </div>
+
+  <!-- 全局噪点覆盖层 -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  
+  <!-- 液态光标 -->
+  <div class="liquid-cursor" aria-hidden="true"></div>
+  
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-text">HTML</span>
+          <span class="logo-bracket">/&gt;</span>
+        </a>
+        
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">首页</a></li>
+          <li><a href="learning-path.html" class="nav-link">学习路径</a></li>
+          <li><a href="tags-gallery.html" class="nav-link nav-link--active">标签图鉴</a></li>
+          <li><a href="examples.html" class="nav-link">实战案例</a></li>
+          <li><a href="resources.html" class="nav-link">资源中心</a></li>
+        </ul>
+        
+        <button class="nav-toggle" aria-label="切换导航菜单" aria-expanded="false">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+
+        <!-- 主题切换面板 -->
+        <div class="theme-switcher">
+          <button class="theme-switcher__btn" aria-label="切换主题" aria-expanded="false" aria-haspopup="true" id="theme-btn">
+            <span class="theme-switcher__icon" aria-hidden="true">🌙</span>
+            <span class="theme-switcher__label">主题</span>
+          </button>
+          <div class="theme-switcher__panel" role="menu" id="theme-panel" aria-labelledby="theme-btn">
+            <button class="theme-option" role="menuitemradio" data-theme="light">
+              <span class="theme-option__icon" aria-hidden="true">☀️</span>
+              <span>浅色</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option is-active" role="menuitemradio" data-theme="dark" aria-checked="true">
+              <span class="theme-option__icon" aria-hidden="true">🌙</span>
+              <span>深色</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option" role="menuitemradio" data-theme="system">
+              <span class="theme-option__icon" aria-hidden="true">💻</span>
+              <span>跟随系统</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    
+    <!-- 页面标题 -->
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <h1 class="page-title">HTML 标签图鉴</h1>
+        <p class="page-subtitle">探索 HTML 的所有标签，了解它们的用途和最佳实践</p>
+      </div>
+    </section>
+    
+    <!-- 搜索与筛选 -->
+    <section class="gallery-controls">
+      <div class="controls-container">
+        
+        <!-- 搜索框 -->
+        <div class="search-box">
+          <label for="tag-search" class="search-label">搜索标签</label>
+          <div class="search-input-wrapper">
+            <input 
+              type="search" 
+              id="tag-search" 
+              class="search-input" 
+              placeholder="输入标签名称，如 div, header..."
+              autocomplete="off"
+            />
+            <span class="search-icon" aria-hidden="true">🔍</span>
+          </div>
+        </div>
+        
+        <!-- 分类筛选 -->
+        <div class="filter-tabs">
+          <button class="filter-tab filter-tab--active" data-category="all">
+            全部 <span class="tab-count">60+</span>
+          </button>
+          <button class="filter-tab" data-category="structure">
+            结构 <span class="tab-count">11</span>
+          </button>
+          <button class="filter-tab" data-category="text">
+            文本 <span class="tab-count">26</span>
+          </button>
+          <button class="filter-tab" data-category="media">
+            多媒体 <span class="tab-count">13</span>
+          </button>
+          <button class="filter-tab" data-category="form">
+            表单 <span class="tab-count">13</span>
+          </button>
+          <button class="filter-tab" data-category="semantic">
+            语义化 <span class="tab-count">16</span>
+          </button>
+        </div>
+        
+      </div>
+    </section>
+    
+    <!-- 标签网格 -->
+    <section class="tags-gallery">
+      <div class="tags-container" id="tags-container">
+        
+        <!-- 结构类标签 -->
+        <article class="tag-card" data-category="structure" data-tag="html">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;html&gt;</code>
+            <span class="tag-badge tag-badge--structure">结构</span>
+          </div>
+          <p class="tag-desc">HTML 文档的根元素，包含整个页面的所有内容</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📦 容器元素</span>
+            <span class="tag-meta-item">✅ 必需</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="structure" data-tag="head">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;head&gt;</code>
+            <span class="tag-badge tag-badge--structure">结构</span>
+          </div>
+          <p class="tag-desc">包含文档的元数据，如标题、字符集、样式表链接等</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📦 容器元素</span>
+            <span class="tag-meta-item">✅ 必需</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="structure" data-tag="body">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;body&gt;</code>
+            <span class="tag-badge tag-badge--structure">结构</span>
+          </div>
+          <p class="tag-desc">包含文档的所有可见内容，如文本、图片、链接等</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📦 容器元素</span>
+            <span class="tag-meta-item">✅ 必需</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="structure" data-tag="div">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;div&gt;</code>
+            <span class="tag-badge tag-badge--structure">结构</span>
+          </div>
+          <p class="tag-desc">通用容器，用于组织和布局内容，无语义含义</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📦 容器元素</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="structure" data-tag="span">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;span&gt;</code>
+            <span class="tag-badge tag-badge--structure">结构</span>
+          </div>
+          <p class="tag-desc">行内通用容器，用于包裹文本或其他行内元素</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📝 行内元素</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <!-- 语义化标签 -->
+        <article class="tag-card" data-category="semantic" data-tag="header">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;header&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">页面或区块的页眉，通常包含导航、Logo 等</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎯 HTML5</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="semantic" data-tag="nav">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;nav&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">导航链接区域，用于主要导航菜单</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎯 HTML5</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="semantic" data-tag="main">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;main&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">文档的主要内容区域，每个页面只能有一个</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎯 HTML5</span>
+            <span class="tag-meta-item">✅ 必需</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="semantic" data-tag="article">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;article&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">独立的内容单元，如博客文章、新闻报道等</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎯 HTML5</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="semantic" data-tag="section">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;section&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">文档中的章节或区块，通常包含标题</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎯 HTML5</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="semantic" data-tag="aside">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;aside&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">侧边栏内容，与主内容相关但可独立存在</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎯 HTML5</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="semantic" data-tag="footer">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;footer&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">页面或区块的页脚，通常包含版权、联系方式等</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎯 HTML5</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+        
+        <!-- 文本标签 -->
+        <article class="tag-card" data-category="text" data-tag="h1">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;h1&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">一级标题，页面最重要的标题，每页只应有一个</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📝 标题</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="text" data-tag="h2">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;h2&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">二级标题，用于主要章节标题</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📝 标题</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="text" data-tag="p">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;p&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">段落，用于包裹文本内容</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📝 文本</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="text" data-tag="a">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;a&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">超链接，用于链接到其他页面或资源</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🔗 链接</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="text" data-tag="strong">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;strong&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">强调文本，表示重要性，通常显示为粗体</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📝 强调</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="text" data-tag="em">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;em&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">强调文本，表示语气强调，通常显示为斜体</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📝 强调</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="text" data-tag="code">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;code&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">代码片段，使用等宽字体显示</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">💻 代码</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="text" data-tag="pre">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;pre&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">预格式化文本，保留空格和换行</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">💻 代码</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <!-- 多媒体标签 -->
+        <article class="tag-card" data-category="media" data-tag="img">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;img&gt;</code>
+            <span class="tag-badge tag-badge--media">多媒体</span>
+          </div>
+          <p class="tag-desc">图片，用于嵌入图像资源</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🖼️ 图片</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="media" data-tag="video">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;video&gt;</code>
+            <span class="tag-badge tag-badge--media">多媒体</span>
+          </div>
+          <p class="tag-desc">视频播放器，支持多种视频格式</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎬 视频</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="media" data-tag="audio">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;audio&gt;</code>
+            <span class="tag-badge tag-badge--media">多媒体</span>
+          </div>
+          <p class="tag-desc">音频播放器，支持多种音频格式</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎵 音频</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="media" data-tag="svg">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;svg&gt;</code>
+            <span class="tag-badge tag-badge--media">多媒体</span>
+          </div>
+          <p class="tag-desc">可缩放矢量图形，用于绘制矢量图</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎨 图形</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="media" data-tag="canvas">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;canvas&gt;</code>
+            <span class="tag-badge tag-badge--media">多媒体</span>
+          </div>
+          <p class="tag-desc">画布，通过 JavaScript 绘制图形和动画</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎨 图形</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+        
+        <!-- 表单标签 -->
+        <article class="tag-card" data-category="form" data-tag="form">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;form&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">表单容器，用于收集用户输入</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 表单</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="form" data-tag="input">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;input&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">输入框，支持多种类型（text、email、password 等）</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 表单</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="form" data-tag="textarea">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;textarea&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">多行文本输入框</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 表单</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="form" data-tag="button">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;button&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">按钮，可用于提交表单或触发 JavaScript</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 表单</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="form" data-tag="select">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;select&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">下拉选择框</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 表单</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+        
+        <article class="tag-card" data-category="form" data-tag="label">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;label&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">表单标签，关联到表单控件，提升可访问性</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 表单</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="form" data-tag="fieldset">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;fieldset&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">将表单中相关元素分组，配合 &lt;legend&gt; 使用</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 分组</span>
+            <span class="tag-meta-item">♿ 无障碍</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="form" data-tag="legend">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;legend&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">为 &lt;fieldset&gt; 提供标题说明</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 标题</span>
+            <span class="tag-meta-item">♿ 无障碍</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="form" data-tag="datalist">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;datalist&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">为 input 提供预定义选项列表，实现自动补全</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 自动补全</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="form" data-tag="output">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;output&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">表示计算或用户操作的结果</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 结果</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="form" data-tag="progress">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;progress&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">显示任务的完成进度</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📊 进度条</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="form" data-tag="meter">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;meter&gt;</code>
+            <span class="tag-badge tag-badge--form">表单</span>
+          </div>
+          <p class="tag-desc">表示已知范围内的标量值，如磁盘使用量</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📊 度量</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <!-- 更多文本标签 -->
+        <article class="tag-card" data-category="text" data-tag="blockquote">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;blockquote&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">块级引用，表示从其他来源引用的内容</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">💬 引用</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="cite">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;cite&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">引用作品的标题，如书名、电影名等</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">💬 引用</span>
+            <span class="tag-meta-item">🎯 语义化</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="abbr">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;abbr&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">缩写或首字母缩略词，配合 title 属性提供完整说明</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📝 缩写</span>
+            <span class="tag-meta-item">♿ 无障碍</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="mark">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;mark&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">高亮显示文本，表示与上下文相关的重要内容</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🖊️ 高亮</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="del">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;del&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">表示已删除的文本，通常显示为删除线</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📝 删除</span>
+            <span class="tag-meta-item">🎯 语义化</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="ins">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;ins&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">表示新插入的文本，通常显示为下划线</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📝 插入</span>
+            <span class="tag-meta-item">🎯 语义化</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="sub">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;sub&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">下标文本，常用于化学式如 H₂O</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📝 下标</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="sup">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;sup&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">上标文本，常用于数学公式如 x²</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📝 上标</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="kbd">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;kbd&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">表示键盘输入，如 <kbd>Ctrl</kbd>+<kbd>C</kbd></p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">⌨️ 键盘</span>
+            <span class="tag-meta-item">🎯 语义化</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="var">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;var&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">表示数学或编程中的变量</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">💻 变量</span>
+            <span class="tag-meta-item">🎯 语义化</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="samp">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;samp&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">表示程序或计算机系统的示例输出</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">💻 输出</span>
+            <span class="tag-meta-item">🎯 语义化</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="time">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;time&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">表示时间或日期，配合 datetime 属性提供机器可读格式</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🕐 时间</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="address">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;address&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">联系信息，通常用于作者或文章的联系方式</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📮 联系</span>
+            <span class="tag-meta-item">🎯 语义化</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="ul">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;ul&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">无序列表，列表项之间没有顺序关系</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 列表</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="ol">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;ol&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">有序列表，列表项按顺序排列</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 列表</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="dl">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;dl&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">定义列表，包含术语和对应描述</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📋 定义</span>
+            <span class="tag-meta-item">🎯 语义化</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="table">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;table&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">表格，用于展示结构化的二维数据</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📊 表格</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="thead">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;thead&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">表格头部，包含列标题行</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📊 表格</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="tbody">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;tbody&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">表格主体，包含数据行</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📊 表格</span>
+            <span class="tag-meta-item">⭐ 推荐</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="th">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;th&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">表格标题单元格，配合 scope 属性提升无障碍性</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📊 表格</span>
+            <span class="tag-meta-item">♿ 无障碍</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="text" data-tag="td">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;td&gt;</code>
+            <span class="tag-badge tag-badge--text">文本</span>
+          </div>
+          <p class="tag-desc">表格数据单元格</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📊 表格</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+
+        <!-- 更多结构标签 -->
+        <article class="tag-card" data-category="structure" data-tag="meta">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;meta&gt;</code>
+            <span class="tag-badge tag-badge--structure">结构</span>
+          </div>
+          <p class="tag-desc">文档元数据，如字符集、视口设置、SEO 描述等</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">⚙️ 元数据</span>
+            <span class="tag-meta-item">🔍 SEO</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="structure" data-tag="link">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;link&gt;</code>
+            <span class="tag-badge tag-badge--structure">结构</span>
+          </div>
+          <p class="tag-desc">链接外部资源，最常用于引入 CSS 样式表</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🔗 资源</span>
+            <span class="tag-meta-item">✅ 必需</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="structure" data-tag="script">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;script&gt;</code>
+            <span class="tag-badge tag-badge--structure">结构</span>
+          </div>
+          <p class="tag-desc">嵌入或引用 JavaScript 代码</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">💻 脚本</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="structure" data-tag="style">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;style&gt;</code>
+            <span class="tag-badge tag-badge--structure">结构</span>
+          </div>
+          <p class="tag-desc">在文档内嵌入 CSS 样式</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎨 样式</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="structure" data-tag="title">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;title&gt;</code>
+            <span class="tag-badge tag-badge--structure">结构</span>
+          </div>
+          <p class="tag-desc">文档标题，显示在浏览器标签页和搜索结果中</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">📄 标题</span>
+            <span class="tag-meta-item">🔍 SEO</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="structure" data-tag="noscript">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;noscript&gt;</code>
+            <span class="tag-badge tag-badge--structure">结构</span>
+          </div>
+          <p class="tag-desc">当浏览器不支持或禁用 JavaScript 时显示的备用内容</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">⚙️ 降级</span>
+            <span class="tag-meta-item">♿ 无障碍</span>
+          </div>
+        </article>
+
+        <!-- 更多语义化标签 -->
+        <article class="tag-card" data-category="semantic" data-tag="figure">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;figure&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">独立的内容单元，如图片、图表、代码块等</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🖼️ 图文</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="semantic" data-tag="figcaption">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;figcaption&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">为 &lt;figure&gt; 提供标题或说明文字</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🖼️ 说明</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="semantic" data-tag="details">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;details&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">可折叠的详情区块，无需 JavaScript 即可实现展开/收起</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🔽 折叠</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="semantic" data-tag="summary">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;summary&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">&lt;details&gt; 的可见标题，点击可展开或收起内容</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🔽 标题</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="semantic" data-tag="dialog">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;dialog&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">原生对话框/模态框，支持 showModal() 方法</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">💬 对话框</span>
+            <span class="tag-meta-item">🆕 现代</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="semantic" data-tag="template">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;template&gt;</code>
+            <span class="tag-badge tag-badge--semantic">语义化</span>
+          </div>
+          <p class="tag-desc">客户端模板，内容不会被渲染，可通过 JS 克隆使用</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">⚙️ 模板</span>
+            <span class="tag-meta-item">🆕 现代</span>
+          </div>
+        </article>
+
+        <!-- 更多多媒体标签 -->
+        <article class="tag-card" data-category="media" data-tag="picture">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;picture&gt;</code>
+            <span class="tag-badge tag-badge--media">多媒体</span>
+          </div>
+          <p class="tag-desc">响应式图片容器，根据屏幕尺寸加载不同图片</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🖼️ 响应式</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="media" data-tag="source">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;source&gt;</code>
+            <span class="tag-badge tag-badge--media">多媒体</span>
+          </div>
+          <p class="tag-desc">为 &lt;picture&gt;、&lt;video&gt;、&lt;audio&gt; 指定多个媒体资源</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎬 资源</span>
+            <span class="tag-meta-item">🎯 HTML5</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="media" data-tag="track">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;track&gt;</code>
+            <span class="tag-badge tag-badge--media">多媒体</span>
+          </div>
+          <p class="tag-desc">为视频/音频提供字幕、章节等文本轨道</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🎬 字幕</span>
+            <span class="tag-meta-item">♿ 无障碍</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="media" data-tag="iframe">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;iframe&gt;</code>
+            <span class="tag-badge tag-badge--media">多媒体</span>
+          </div>
+          <p class="tag-desc">内嵌框架，用于嵌入另一个 HTML 页面或外部内容</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🔲 嵌入</span>
+            <span class="tag-meta-item">⚠️ 注意安全</span>
+          </div>
+        </article>
+
+        <article class="tag-card" data-category="media" data-tag="map">
+          <div class="tag-card__header">
+            <code class="tag-name">&lt;map&gt;</code>
+            <span class="tag-badge tag-badge--media">多媒体</span>
+          </div>
+          <p class="tag-desc">定义图像映射，配合 &lt;area&gt; 创建可点击区域</p>
+          <div class="tag-meta">
+            <span class="tag-meta-item">🗺️ 图像映射</span>
+            <span class="tag-meta-item">🔄 常用</span>
+          </div>
+        </article>
+
+      </div>
+      
+      <!-- 无结果提示 -->
+      <div class="no-results" id="no-results" style="display: none;">
+        <div class="no-results__icon">🔍</div>
+        <h3 class="no-results__title">未找到匹配的标签</h3>
+        <p class="no-results__desc">试试其他关键词或选择不同的分类</p>
+      </div>
+      
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        <strong>The Art of HTML</strong> —— 用心编写每一个标签，创作每一件数字艺术品
+      </p>
+      <p class="footer-meta">
+        采用纯原生技术构建：HTML5 + CSS3 + Vanilla JavaScript
+      </p>
+      <p class="footer-tech">
+        ✨ 特性：玻璃拟态 · 滚动驱动动画 · 容器查询 · Web Audio API · :has() 选择器
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tags-gallery.js"></script>
+</body>
+</html>

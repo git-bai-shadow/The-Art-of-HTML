@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTML 资源中心 - 精选学习资源、工具和社区">
+  <title>资源中心 | The Art of HTML</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <!-- SVG 噪点滤镜定义 -->
+  <svg width="0" height="0" style="position: absolute;">
+    <defs>
+      <filter id="noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+  </svg>
+  
+  <!-- 渐变光斑背景 -->
+  <div class="gradient-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" class="gradient-bg__blur">
+      <defs>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo" />
+          <feBlend in="SourceGraphic" in2="goo" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="gradient-bg__orbs">
+      <div class="gradient-orb gradient-orb--1"></div>
+      <div class="gradient-orb gradient-orb--2"></div>
+      <div class="gradient-orb gradient-orb--3"></div>
+      <div class="gradient-orb gradient-orb--4"></div>
+      <div class="gradient-orb gradient-orb--5"></div>
+      <div class="interactive"></div>
+    </div>
+  </div>
+
+  <!-- 全局噪点覆盖层 -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  
+  <!-- 液态光标 -->
+  <div class="liquid-cursor" aria-hidden="true"></div>
+  
+  <header class="site-header">
+    <nav class="site-nav" aria-label="主导航">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-text">HTML</span>
+          <span class="logo-bracket">/&gt;</span>
+        </a>
+        
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">首页</a></li>
+          <li><a href="learning-path.html" class="nav-link">学习路径</a></li>
+          <li><a href="tags-gallery.html" class="nav-link">标签图鉴</a></li>
+          <li><a href="examples.html" class="nav-link">实战案例</a></li>
+          <li><a href="resources.html" class="nav-link nav-link--active">资源中心</a></li>
+        </ul>
+        
+        <button class="nav-toggle" aria-label="切换导航菜单" aria-expanded="false">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+
+        <!-- 主题切换面板 -->
+        <div class="theme-switcher">
+          <button class="theme-switcher__btn" aria-label="切换主题" aria-expanded="false" aria-haspopup="true" id="theme-btn">
+            <span class="theme-switcher__icon" aria-hidden="true">🌙</span>
+            <span class="theme-switcher__label">主题</span>
+          </button>
+          <div class="theme-switcher__panel" role="menu" id="theme-panel" aria-labelledby="theme-btn">
+            <button class="theme-option" role="menuitemradio" data-theme="light">
+              <span class="theme-option__icon" aria-hidden="true">☀️</span>
+              <span>浅色</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option is-active" role="menuitemradio" data-theme="dark" aria-checked="true">
+              <span class="theme-option__icon" aria-hidden="true">🌙</span>
+              <span>深色</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+            <button class="theme-option" role="menuitemradio" data-theme="system">
+              <span class="theme-option__icon" aria-hidden="true">💻</span>
+              <span>跟随系统</span>
+              <span class="theme-option__check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    
+    <!-- 页面标题 -->
+    <section class="page-hero">
+      <div class="page-hero__content">
+        <h1 class="page-title">资源中心</h1>
+        <p class="page-subtitle">精选的 HTML 学习资源、开发工具和社区推荐</p>
+      </div>
+    </section>
+    
+    <!-- 官方文档 -->
+    <section class="resources-section">
+      <div class="section-header">
+        <h2 class="section-title">📚 官方文档</h2>
+        <p class="section-subtitle">权威、全面的 HTML 参考资料</p>
+      </div>
+      
+      <div class="resources-grid">
+        <article class="resource-card resource-card--featured">
+          <div class="resource-icon">📖</div>
+          <h3 class="resource-title">MDN Web Docs</h3>
+          <p class="resource-desc">Mozilla 维护的最权威的 Web 技术文档，包含详细的 HTML 参考和教程</p>
+          <div class="resource-meta">
+            <span class="resource-tag">中文</span>
+            <span class="resource-tag">免费</span>
+            <span class="resource-tag">推荐</span>
+          </div>
+          <a href="https://developer.mozilla.org/zh-CN/docs/Web/HTML" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+        
+        <article class="resource-card">
+          <div class="resource-icon">🌐</div>
+          <h3 class="resource-title">W3C HTML 规范</h3>
+          <p class="resource-desc">HTML 的官方标准规范，了解 HTML 的设计原理和技术细节</p>
+          <div class="resource-meta">
+            <span class="resource-tag">英文</span>
+            <span class="resource-tag">免费</span>
+          </div>
+          <a href="https://html.spec.whatwg.org/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+        
+        <article class="resource-card">
+          <div class="resource-icon">📘</div>
+          <h3 class="resource-title">W3Schools</h3>
+          <p class="resource-desc">简单易懂的 HTML 教程，适合初学者快速入门</p>
+          <div class="resource-meta">
+            <span class="resource-tag">中文</span>
+            <span class="resource-tag">免费</span>
+            <span class="resource-tag">互动</span>
+          </div>
+          <a href="https://www.w3schools.com/html/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+      </div>
+    </section>
+    
+    <!-- 在线教程 -->
+    <section class="resources-section">
+      <div class="section-header">
+        <h2 class="section-title">🎓 在线教程</h2>
+        <p class="section-subtitle">系统化的学习课程和视频教程</p>
+      </div>
+      
+      <div class="resources-grid">
+        <article class="resource-card">
+          <div class="resource-icon">🎬</div>
+          <h3 class="resource-title">freeCodeCamp</h3>
+          <p class="resource-desc">免费的编程学习平台，提供完整的 HTML 和 Web 开发课程</p>
+          <div class="resource-meta">
+            <span class="resource-tag">中文</span>
+            <span class="resource-tag">免费</span>
+            <span class="resource-tag">证书</span>
+          </div>
+          <a href="https://www.freecodecamp.org/chinese/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+        
+        <article class="resource-card">
+          <div class="resource-icon">💻</div>
+          <h3 class="resource-title">Codecademy</h3>
+          <p class="resource-desc">交互式编程学习平台，边学边练，即时反馈</p>
+          <div class="resource-meta">
+            <span class="resource-tag">英文</span>
+            <span class="resource-tag">部分免费</span>
+          </div>
+          <a href="https://www.codecademy.com/learn/learn-html" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+        
+        <article class="resource-card">
+          <div class="resource-icon">📺</div>
+          <h3 class="resource-title">B站前端教程</h3>
+          <p class="resource-desc">丰富的中文视频教程，适合视觉学习者</p>
+          <div class="resource-meta">
+            <span class="resource-tag">中文</span>
+            <span class="resource-tag">免费</span>
+            <span class="resource-tag">视频</span>
+          </div>
+          <a href="https://www.bilibili.com/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+        
+        <article class="resource-card">
+          <div class="resource-icon">🏫</div>
+          <h3 class="resource-title">慕课网</h3>
+          <p class="resource-desc">国内优质的 IT 技能学习平台，提供系统化课程</p>
+          <div class="resource-meta">
+            <span class="resource-tag">中文</span>
+            <span class="resource-tag">部分免费</span>
+          </div>
+          <a href="https://www.imooc.com/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+      </div>
+    </section>
+    
+    <!-- 开发工具 -->
+    <section class="resources-section">
+      <div class="section-header">
+        <h2 class="section-title">🛠️ 开发工具</h2>
+        <p class="section-subtitle">提升开发效率的编辑器和工具</p>
+      </div>
+      
+      <div class="resources-grid">
+        <article class="resource-card resource-card--featured">
+          <div class="resource-icon">⚡</div>
+          <h3 class="resource-title">Visual Studio Code</h3>
+          <p class="resource-desc">微软开发的免费代码编辑器，功能强大，插件丰富</p>
+          <div class="resource-meta">
+            <span class="resource-tag">免费</span>
+            <span class="resource-tag">跨平台</span>
+            <span class="resource-tag">推荐</span>
+          </div>
+          <a href="https://code.visualstudio.com/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+        
+        <article class="resource-card">
+          <div class="resource-icon">🎨</div>
+          <h3 class="resource-title">CodePen</h3>
+          <p class="resource-desc">在线代码编辑器，即时预览，分享你的作品</p>
+          <div class="resource-meta">
+            <span class="resource-tag">在线</span>
+            <span class="resource-tag">免费</span>
+            <span class="resource-tag">社区</span>
+          </div>
+          <a href="https://codepen.io/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+        
+        <article class="resource-card">
+          <div class="resource-icon">🔧</div>
+          <h3 class="resource-title">Chrome DevTools</h3>
+          <p class="resource-desc">Chrome 浏览器内置的开发者工具，调试网页必备</p>
+          <div class="resource-meta">
+            <span class="resource-tag">免费</span>
+            <span class="resource-tag">内置</span>
+          </div>
+          <a href="https://developer.chrome.com/docs/devtools/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+        
+        <article class="resource-card">
+          <div class="resource-icon">✅</div>
+          <h3 class="resource-title">HTML Validator</h3>
+          <p class="resource-desc">W3C 官方的 HTML 验证工具，检查代码规范性</p>
+          <div class="resource-meta">
+            <span class="resource-tag">在线</span>
+            <span class="resource-tag">免费</span>
+          </div>
+          <a href="https://validator.w3.org/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+      </div>
+    </section>
+    
+    <!-- 实用网站 -->
+    <section class="resources-section">
+      <div class="section-header">
+        <h2 class="section-title">🌟 实用网站</h2>
+        <p class="section-subtitle">帮助你更好地学习和开发的网站</p>
+      </div>
+      
+      <div class="resources-grid">
+        <article class="resource-card">
+          <div class="resource-icon">🎯</div>
+          <h3 class="resource-title">Can I Use</h3>
+          <p class="resource-desc">查询 HTML/CSS 特性的浏览器兼容性</p>
+          <div class="resource-meta">
+            <span class="resource-tag">工具</span>
+            <span class="resource-tag">免费</span>
+          </div>
+          <a href="https://caniuse.com/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+        
+        <article class="resource-card">
+          <div class="resource-icon">📊</div>
+          <h3 class="resource-title">HTML Reference</h3>
+          <p class="resource-desc">可视化的 HTML 标签参考指南</p>
+          <div class="resource-meta">
+            <span class="resource-tag">参考</span>
+            <span class="resource-tag">免费</span>
+          </div>
+          <a href="https://htmlreference.io/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+        
+        <article class="resource-card">
+          <div class="resource-icon">♿</div>
+          <h3 class="resource-title">WebAIM</h3>
+          <p class="resource-desc">Web 无障碍性资源和工具</p>
+          <div class="resource-meta">
+            <span class="resource-tag">无障碍</span>
+            <span class="resource-tag">免费</span>
+          </div>
+          <a href="https://webaim.org/" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+        
+        <article class="resource-card">
+          <div class="resource-icon">🔍</div>
+          <h3 class="resource-title">Stack Overflow</h3>
+          <p class="resource-desc">全球最大的程序员问答社区</p>
+          <div class="resource-meta">
+            <span class="resource-tag">社区</span>
+            <span class="resource-tag">免费</span>
+          </div>
+          <a href="https://stackoverflow.com/questions/tagged/html" class="resource-link" target="_blank" rel="noopener">
+            访问资源 →
+          </a>
+        </article>
+      </div>
+    </section>
+    
+    <!-- 书籍推荐 -->
+    <section class="resources-section">
+      <div class="section-header">
+        <h2 class="section-title">📚 书籍推荐</h2>
+        <p class="section-subtitle">深入学习 HTML 的优质书籍</p>
+      </div>
+      
+      <div class="books-grid">
+        <article class="book-card">
+          <div class="book-cover">📕</div>
+          <div class="book-info">
+            <h3 class="book-title">HTML5 权威指南</h3>
+            <p class="book-author">作者：Adam Freeman</p>
+            <p class="book-desc">全面深入地介绍 HTML5 的各个方面，适合进阶学习</p>
+            <div class="book-rating">⭐⭐⭐⭐⭐</div>
+          </div>
+        </article>
+        
+        <article class="book-card">
+          <div class="book-cover">📗</div>
+          <div class="book-info">
+            <h3 class="book-title">Head First HTML与CSS</h3>
+            <p class="book-author">作者：Elisabeth Robson</p>
+            <p class="book-desc">图文并茂，轻松有趣的学习方式，适合初学者</p>
+            <div class="book-rating">⭐⭐⭐⭐⭐</div>
+          </div>
+        </article>
+        
+        <article class="book-card">
+          <div class="book-cover">📘</div>
+          <div class="book-info">
+            <h3 class="book-title">HTML & CSS 设计与构建网站</h3>
+            <p class="book-author">作者：Jon Duckett</p>
+            <p class="book-desc">视觉化的学习体验，设计精美，内容实用</p>
+            <div class="book-rating">⭐⭐⭐⭐⭐</div>
+          </div>
+        </article>
+      </div>
+    </section>
+    
+    <!-- 社区与论坛 -->
+    <section class="resources-section">
+      <div class="section-header">
+        <h2 class="section-title">💬 社区与论坛</h2>
+        <p class="section-subtitle">与其他开发者交流学习</p>
+      </div>
+      
+      <div class="community-grid">
+        <article class="community-card">
+          <div class="community-icon">🐙</div>
+          <h3 class="community-title">GitHub</h3>
+          <p class="community-desc">全球最大的代码托管平台，查看开源项目，学习优秀代码</p>
+          <a href="https://github.com/" class="community-link" target="_blank" rel="noopener">
+            访问社区 →
+          </a>
+        </article>
+        
+        <article class="community-card">
+          <div class="community-icon">💬</div>
+          <h3 class="community-title">掘金</h3>
+          <p class="community-desc">中文技术社区，分享前端开发经验和技术文章</p>
+          <a href="https://juejin.cn/" class="community-link" target="_blank" rel="noopener">
+            访问社区 →
+          </a>
+        </article>
+        
+        <article class="community-card">
+          <div class="community-icon">🌐</div>
+          <h3 class="community-title">SegmentFault</h3>
+          <p class="community-desc">中文技术问答社区，解决编程问题</p>
+          <a href="https://segmentfault.com/" class="community-link" target="_blank" rel="noopener">
+            访问社区 →
+          </a>
+        </article>
+        
+        <article class="community-card">
+          <div class="community-icon">🎮</div>
+          <h3 class="community-title">Discord 前端频道</h3>
+          <p class="community-desc">实时聊天，与全球开发者交流</p>
+          <a href="https://discord.com/" class="community-link" target="_blank" rel="noopener">
+            访问社区 →
+          </a>
+        </article>
+      </div>
+    </section>
+    
+    <!-- 常用速查表 -->
+    <section class="resources-section">
+      <div class="section-header">
+        <h2 class="section-title">⚡ 常用速查表</h2>
+        <p class="section-subtitle">开发时随手可查的 HTML 知识卡片</p>
+      </div>
+      <div class="cheatsheet-grid">
+        <article class="cheatsheet-card">
+          <h3 class="cheatsheet-title">文档基础结构</h3>
+          <pre class="cheatsheet-code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport"
+      content="width=device-width,
+      initial-scale=1.0"&gt;
+    &lt;title&gt;页面标题&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- 内容 --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </article>
+        <article class="cheatsheet-card">
+          <h3 class="cheatsheet-title">语义化布局骨架</h3>
+          <pre class="cheatsheet-code"><code>&lt;header&gt;
+  &lt;nav&gt;导航&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;section&gt;章节&lt;/section&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;侧边栏&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;页脚&lt;/footer&gt;</code></pre>
+        </article>
+        <article class="cheatsheet-card">
+          <h3 class="cheatsheet-title">常用 Meta 标签</h3>
+          <pre class="cheatsheet-code"><code>&lt;!-- 字符编码 --&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;!-- 响应式视口 --&gt;
+&lt;meta name="viewport"
+  content="width=device-width"&gt;
+&lt;!-- SEO 描述 --&gt;
+&lt;meta name="description"
+  content="页面描述"&gt;
+&lt;!-- Open Graph --&gt;
+&lt;meta property="og:title"
+  content="标题"&gt;</code></pre>
+        </article>
+        <article class="cheatsheet-card">
+          <h3 class="cheatsheet-title">无障碍常用属性</h3>
+          <pre class="cheatsheet-code"><code>&lt;!-- 图片替代文本 --&gt;
+&lt;img alt="描述文字"&gt;
+&lt;!-- 按钮标签 --&gt;
+&lt;button aria-label="关闭"&gt;
+&lt;!-- 当前页面 --&gt;
+&lt;a aria-current="page"&gt;
+&lt;!-- 隐藏装饰元素 --&gt;
+&lt;span aria-hidden="true"&gt;
+&lt;!-- 展开状态 --&gt;
+&lt;button aria-expanded="false"&gt;</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- 学习建议 -->
+    <section class="learning-advice">
+      <div class="advice-card">
+        <h2 class="advice-title">💡 学习建议</h2>
+        <div class="advice-content">
+          <div class="advice-item">
+            <div class="advice-number">1</div>
+            <div class="advice-text">
+              <h3>从官方文档开始</h3>
+              <p>MDN Web Docs 是最权威的参考资料，遇到问题先查文档</p>
+            </div>
+          </div>
+          
+          <div class="advice-item">
+            <div class="advice-number">2</div>
+            <div class="advice-text">
+              <h3>动手实践</h3>
+              <p>不要只看教程，每学一个知识点就立即编写代码实践</p>
+            </div>
+          </div>
+          
+          <div class="advice-item">
+            <div class="advice-number">3</div>
+            <div class="advice-text">
+              <h3>阅读优秀代码</h3>
+              <p>在 GitHub 上查看开源项目，学习他人的代码风格和技巧</p>
+            </div>
+          </div>
+          
+          <div class="advice-item">
+            <div class="advice-number">4</div>
+            <div class="advice-text">
+              <h3>参与社区</h3>
+              <p>加入技术社区，提问、回答、分享，在交流中成长</p>
+            </div>
+          </div>
+          
+          <div class="advice-item">
+            <div class="advice-number">5</div>
+            <div class="advice-text">
+              <h3>持续学习</h3>
+              <p>Web 技术不断发展，保持学习热情，关注最新标准和最佳实践</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        <strong>The Art of HTML</strong> —— 用心编写每一个标签，创作每一件数字艺术品
+      </p>
+      <p class="footer-meta">
+        采用纯原生技术构建：HTML5 + CSS3 + Vanilla JavaScript
+      </p>
+      <p class="footer-tech">
+        ✨ 特性：玻璃拟态 · 滚动驱动动画 · 容器查询 · Web Audio API · :has() 选择器
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
